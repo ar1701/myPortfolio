@@ -91,7 +91,7 @@ export const projectsData = [
   {
     title: "Saarthi",
     desc: "Built a full stack application offering free educational tools, including problem-solving resources, an NEP syllabus generator, AI chatbot, grading system, language translator and more.",
-    demo: "https://vercel-saarthi.vercel.app/main",
+    demo: "https://saarthi-edu-ai.vercel.app/",
     repo: "https://github.com/ar1701/Saarthi",
     image: "/assets/images/Diksha_logo.jpeg",
     tags: ["Bootstrap", "Gemini API", "Node.js", "Express.js", "MongoDB Atlas", "Vertex AI"]
@@ -99,8 +99,8 @@ export const projectsData = [
   {
     title: "WasteBuddy",
     desc: "WasteBuddy is an AI-powered platform that transforms domestic waste into resources through smart recycling, AI recognition, and a waste marketplace. It optimizes collection and rewards users for responsible disposal.",
-    demo: "https://kh-05-2025.onrender.com/",
-    repo: "https://github.com/ar1701/Preventive-AI",
+    demo: "https://wastebuddy.vercel.app/",
+    repo: "https://github.com/ar1701/WasteBuddy",
     image: "/assets/images/WasteBuddy_Logo.jpeg",
     tags: ["Python", "Gemini Vision Model", "Node.js & Express.js", "MongoDB Atlas", "Socket.io", "Cloudinary"]
   },
