@@ -1,16 +1,15 @@
 import React from 'react';
 
 export const aboutData = {
-  text1: "Software Engineer @ IBM, passionate about robotics and software development. With a CGPA above 9.74 in my college, I'm actively specializing in myself and innovating something new everyday.",
-  text2: "I have solved 150+ programming problems across various platforms like LeetCode, GeeksforGeeks, HackerRank etc.",
+  text1: "Software Engineer @ IBM, passionate about AI/ML and software development. With a CGPA above 9.6 in my college, I'm actively specializing in myself and innovating something new everyday.",
   beyondTech: "Outside of programming, I enjoy solving Rubik's Cube (3x3 and 2x2), reading books, playing cricket, and exploring new places."
 };
 
 export const skillsData = [
   { category: "Programming Languages", icon: "fas fa-code", items: ["C", "C++", "Java", "Python", "Data Structures", "Algorithms", "Object Oriented Programming"] },
-  { category: "Frameworks & Libraries", icon: "fas fa-layer-group", items: ["React & Node.js", "Express.js & REST API", "Tailwind CSS", "Docker", "Embedded Systems"] },
+  { category: "Frameworks & Libraries", icon: "fas fa-layer-group", items: ["Node.js", "Express.js & REST API", "Docker", "Embedded Systems"] },
   { category: "Database & Cloud", icon: "fas fa-database", items: ["MongoDB", "SQL", "AWS", "Google Cloud", "Cloudinary", "CI/CD", "Nginx"] },
-  { category: "AI/ML & Robotics", icon: "fas fa-brain", items: ["Vertex AI", "Gemini API", "Supervised ML", "Pandas", "ROS2", "SLAM / NAV2", "RVIZ / Gazebo"] }
+  { category: "AI/ML & Robotics", icon: "fas fa-brain", items: ["Gemini API", "Supervised ML", "Pandas", "ROS2", "SLAM / NAV2", "RVIZ / Gazebo"] }
 ];
 
 export const experienceData = [
@@ -82,6 +81,13 @@ export const experienceData = [
 ];
 
 export const projectsData = [
+  {
+    title: "VectorAI",
+    desc: "A full-stack WhatsApp AI assistant that converts PDFs (including scanned/handwritten docs via OCR) into tailored short notes PDFs, supports voice-note transcription & translation, and includes a dynamic credit/payment system with Razorpay, web portal, and admin dashboard.",
+    demo: "https://vectorai.fun",
+    image: "/assets/images/vectorai_logo.png",
+    tags: ["Node.js", "Express.js", "React", "Meta WhatsApp API", "Groq AI", "Sarvam AI", "Supabase", "Razorpay"]
+  },
   {
     title: "Saarthi",
     desc: "Built a full stack application offering free educational tools, including problem-solving resources, an NEP syllabus generator, AI chatbot, grading system, language translator and more.",
@@ -157,7 +163,7 @@ export const achievementsData = [
     color: "#10b981",
     details: [
       "School of Engineering, CUSAT - CSE (2022-2026)",
-      "Maintained an exceptional 9.74 CGPA",
+      "Maintained an 9.6 CGPA",
       "Completed 5+ Internships across multiple domains",
       "Built and deployed 6 Major Projects",
       "Solved 250+ DSA Problems",

@@ -22,12 +22,12 @@ const DashboardSection = () => {
         </div>
         <div className="bento-item" style={{ alignItems: 'center', textAlign: 'center', gap: '8px', background: 'rgba(16, 185, 129, 0.05)' }}>
           <Code2 size={32} color="#10b981" />
-          <h3 style={{ fontSize: '24px', margin: 0 }}>6</h3>
+          <h3 style={{ fontSize: '24px', margin: 0 }}>6+</h3>
           <p style={{ color: 'var(--text-secondary)', fontSize: '14px', margin: 0 }}>Major Projects</p>
         </div>
         <div className="bento-item" style={{ alignItems: 'center', textAlign: 'center', gap: '8px', background: 'rgba(245, 158, 11, 0.05)' }}>
           <Award size={32} color="#f59e0b" />
-          <h3 style={{ fontSize: '24px', margin: 0 }}>9.74</h3>
+          <h3 style={{ fontSize: '24px', margin: 0 }}>9.6</h3>
           <p style={{ color: 'var(--text-secondary)', fontSize: '14px', margin: 0 }}> School of Engineering, CUSAT - CSE (2022-2026) CGPA </p>
         </div>
       </div>
@@ -39,15 +39,13 @@ const DashboardSection = () => {
           </div>
           <div>
             <h3 style={{ fontSize: '20px', margin: '0 0 4px 0' }}>Ayush Raj</h3>
-            <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: '14px' }}>AI-ML, Robotics & Full Stack Developer</p>
+            <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: '14px' }}>AI-ML & Backend Engineer</p>
           </div>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '12px' }}>
           <a href="https://github.com/ar1701" target="_blank" rel="noreferrer" className="btn btn-secondary" title="GitHub"><i className="fab fa-github" style={{fontSize: '18px'}}></i></a>
           <a href="https://linkedin.com/in/ayush-raj17" target="_blank" rel="noreferrer" className="btn btn-secondary" title="LinkedIn"><i className="fab fa-linkedin" style={{fontSize: '18px'}}></i></a>
           <a href="https://www.instagram.com/ayushraj_17/" target="_blank" rel="noreferrer" className="btn btn-secondary" title="Instagram"><i className="fab fa-instagram" style={{fontSize: '18px'}}></i></a>
-          <a href="https://leetcode.com/u/ayush_17_/" target="_blank" rel="noreferrer" className="btn btn-secondary" title="LeetCode"><i className="fas fa-code" style={{fontSize: '18px'}}></i></a>
-          <a href="https://www.hackerrank.com/profile/ayushrajj30" target="_blank" rel="noreferrer" className="btn btn-secondary" title="HackerRank"><i className="fab fa-hackerrank" style={{fontSize: '18px'}}></i></a>
           <a href="mailto:ayushrajj30@gmail.com" className="btn btn-secondary" title="Email"><i className="fas fa-envelope" style={{fontSize: '18px'}}></i></a>
         </div>
       </div>
