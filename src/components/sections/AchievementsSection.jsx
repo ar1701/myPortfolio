@@ -3,26 +3,44 @@ import { achievementsData } from '../../data';
 
 const AchievementsSection = () => {
   return (
-    <div className="fade-in" style={{ padding: '24px' }}>
-      <h2 style={{ fontSize: '32px', fontFamily: 'var(--font-heading)', marginBottom: '32px' }}>{">"} cat hall_of_fame.log</h2>
+    <section id="achievements" className="section-wrapper reveal">
+      <div className="section-header">
+        <span className="section-eyebrow">Recognition</span>
+        <h2 className="section-title">
+          Awards, leadership &amp; <span className="text-gradient">milestones</span>.
+        </h2>
+        <p className="section-subtitle">
+          Highlights from international robotics competitions, hackathons, student engineering leadership, and
+          academics.
+        </p>
+      </div>
+
       <div className="achievements-grid">
-        {achievementsData.map((ach, idx) => (
-          <div key={idx} className="achievement-card" style={{ '--card-color': ach.color }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-              <div className="achievement-icon" style={{ fontSize: ach.icon.startsWith('fa-') ? 'inherit' : '24px' }}>
-                {ach.icon.startsWith('fa-') ? <i className={`fas ${ach.icon}`}></i> : <span>{ach.icon}</span>}
+        {achievementsData.map((ach) => (
+          <div
+            key={ach.title}
+            className="surface-card achievement-card"
+            style={{ '--card-accent': ach.color }}
+          >
+            <div className="achievement-head">
+              <div className="achievement-icon">
+                <i className={`fas ${ach.icon}`} />
               </div>
-              <h3 style={{ fontSize: '20px', margin: 0, lineHeight: 1.3 }}>{ach.title}</h3>
+              <h3 style={{ fontSize: '18.5px', lineHeight: 1.25 }}>{ach.title}</h3>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '8px' }}>
+            <div className="achievement-list">
               {ach.details.map((detail, i) => (
-                <div key={i} className="achievement-detail-item" dangerouslySetInnerHTML={{ __html: detail }} />
+                <div
+                  key={i}
+                  className="achievement-item"
+                  dangerouslySetInnerHTML={{ __html: detail }}
+                />
               ))}
             </div>
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

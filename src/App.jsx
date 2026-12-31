@@ -1,291 +1,330 @@
-import React, { useState } from 'react';
-import ThemeToggle from './components/ThemeToggle';
+import React, { useState, useEffect, useCallback } from 'react';
+import { ExternalLink, X, Mail, Copy, Check, ArrowUpRight, Download } from 'lucide-react';
 import AnimatedBackground from './components/AnimatedBackground';
-import { aboutData, skillsData, experienceData, projectsData, achievementsData } from './data';
-import { 
-  Code2, 
-  ExternalLink,
-  Award,
-  ChevronRight,
-  ChevronLeft,
-  Terminal,
-  Cpu,
-  Database,
-  BrainCircuit,
-  FolderOpen,
-  FileCode2,
-  FileJson,
-  FileText,
-  Activity,
-  User,
-  History,
-  LayoutDashboard,
-  Download,
-  Camera
-} from 'lucide-react';
-
+import Navbar from './components/Navbar';
+import TechMarquee from './components/TechMarquee';
+import CommandPalette from './components/CommandPalette';
+import ArchitectureDiagram from './components/ArchitectureDiagram';
 import DashboardSection from './components/sections/DashboardSection';
+import ProjectsSection from './components/sections/ProjectsSection';
+import ExperienceSection from './components/sections/ExperienceSection';
 import AboutSection from './components/sections/AboutSection';
 import SkillsSection from './components/sections/SkillsSection';
-import ExperienceSection from './components/sections/ExperienceSection';
-import ProjectsSection from './components/sections/ProjectsSection';
 import AchievementsSection from './components/sections/AchievementsSection';
 import GlimpsesSection from './components/sections/GlimpsesSection';
+import GitHubActivity from './components/sections/GitHubActivity';
+import TerminalPlayground from './components/sections/TerminalPlayground';
+import { profileData } from './data';
+
+const SECTION_IDS = ['hero', 'projects', 'experience', 'about', 'skills', 'achievements', 'glimpses', 'github', 'terminal', 'contact'];
 
 function App() {
-  const [activeTab, setActiveTab] = useState('hero');
+  const [activeSection, setActiveSection] = useState('hero');
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [activeArch, setActiveArch] = useState(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const handleTabChange = (tabId) => {
-    setActiveTab(tabId);
-    
-    // For mobile: smooth scroll to the section
-    if (window.innerWidth <= 768) {
-      const el = document.getElementById(tabId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
+  // Global spotlight cursor coordinates on .surface-card elements
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const handlePointerMove = (e) => {
+      const card = e.target.closest?.('.surface-card');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    };
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    return () => window.removeEventListener('pointermove', handlePointerMove);
+  }, []);
+
+  // Scroll progress bar
+  useEffect(() => {
+    const onScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Scroll reveal animations
+  useEffect(() => {
+    const elements = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      elements.forEach((el) => el.classList.add('visible'));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // Active nav section tracking
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+    SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  // Global Cmd/Ctrl+K shortcut & Escape for modal
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+      } else if (e.key === 'Escape' && activeArch) {
+        setActiveArch(null);
       }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeArch]);
+
+  const handleCopyEmail = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(profileData.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      window.location.href = `mailto:${profileData.email}`;
     }
-  };
-
-  const Footer = () => (
-    <footer style={{ 
-      padding: '48px 24px', 
-      borderTop: '1px dashed var(--mat-border)', 
-      textAlign: 'center',
-      color: 'var(--text-secondary)',
-      fontSize: '13px',
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '16px',
-      alignItems: 'center',
-      marginTop: '24px'
-    }}>
-      <div style={{ display: 'flex', gap: '24px', fontSize: '20px', color: 'var(--text-primary)' }}>
-        <a href="https://github.com/ar1701" target="_blank" rel="noreferrer" style={{ color: 'inherit', transition: 'color 0.2s' }} onMouseOver={e => e.currentTarget.style.color = 'var(--accent-primary)'} onMouseOut={e => e.currentTarget.style.color = 'inherit'}>
-          <i className="fab fa-github"></i>
-        </a>
-        <a href="https://www.linkedin.com/in/ayush-raj-b5145b252/" target="_blank" rel="noreferrer" style={{ color: 'inherit', transition: 'color 0.2s' }} onMouseOver={e => e.currentTarget.style.color = 'var(--accent-primary)'} onMouseOut={e => e.currentTarget.style.color = 'inherit'}>
-          <i className="fab fa-linkedin"></i>
-        </a>
-        <a href="mailto:ayushraj1701@gmail.com" style={{ color: 'inherit', transition: 'color 0.2s' }} onMouseOver={e => e.currentTarget.style.color = 'var(--accent-primary)'} onMouseOut={e => e.currentTarget.style.color = 'inherit'}>
-          <i className="fas fa-envelope"></i>
-        </a>
-      </div>
-      <div style={{ fontFamily: 'var(--font-heading)', marginTop: '8px', fontSize: '15px' }}>
-        <span style={{ color: 'var(--accent-primary)' }}>Ayush</span>_OS © {new Date().getFullYear()}
-      </div>
-      <div style={{ opacity: 0.6, fontSize: '12px', fontFamily: 'monospace' }}>
-        System.exit(0); // Engineered with React & Vite
-      </div>
-    </footer>
-  );
-
-  const tabs = [
-    { id: 'hero', label: 'Dashboard', icon: <LayoutDashboard size={16} /> },
-    { id: 'about', label: 'About_Me.js', icon: <User size={16} /> },
-    { id: 'skills', label: 'Skills.yml', icon: <FileCode2 size={16} /> },
-    { id: 'experience', label: 'Experience.json', icon: <FileJson size={16} /> },
-    { id: 'projects', label: 'Projects.tsx', icon: <FolderOpen size={16} /> },
-    { id: 'achievements', label: 'Achievements.md', icon: <Award size={16} /> },
-    { id: 'glimpses', label: 'Glimpses.png', icon: <Camera size={16} /> }
-  ];
-
-  const renderContentForTab = (tabId) => {
-    switch(tabId) {
-      case 'about':
-        return <AboutSection />;
-      case 'skills':
-        return <SkillsSection />;
-      
-      case 'experience':
-        return <ExperienceSection />;
-
-      case 'projects':
-        return <ProjectsSection />;
-
-      case 'achievements':
-        return <AchievementsSection />;
-
-      case 'glimpses':
-        return <GlimpsesSection />;
-
-      case 'hero':
-      default:
-        return <DashboardSection />;
-    }
-  };
+  }, []);
 
   return (
-    <div className="app-container">
+    <div className="site-shell">
+      <div
+        className="scroll-progress"
+        style={{ width: '100%', transform: `scaleX(${scrollProgress})` }}
+        aria-hidden="true"
+      />
       <AnimatedBackground />
-      <div className="bg-glow" />
-      
-      {/* Mobile Sticky Navbar */}
-      <header className="mobile-sticky-navbar" style={{ 
-        position: 'sticky', 
-        top: 0, 
-        zIndex: 1000, 
-        padding: '16px 24px', 
-        display: 'flex', 
-        alignItems: 'center', 
-        justifyContent: 'space-between', 
-        borderBottom: '1px solid var(--mat-border)', 
-        background: 'var(--nav-bg)', 
-        backdropFilter: 'blur(12px)' 
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Terminal size={20} color="var(--accent-primary)" />
-          <span style={{ fontWeight: 700, fontFamily: 'var(--font-heading)', fontSize: '18px', letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>Ayush_OS</span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-           <a href="/assets/docs/Ayush_Raj_Resume.pdf" target="_blank" rel="noreferrer" className="btn btn-primary" style={{ padding: '6px 12px', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-             <Download size={14} /> Resume
-           </a>
-           <ThemeToggle />
-        </div>
-      </header>
+      <Navbar activeSection={activeSection} onOpenCommand={() => setCmdOpen(true)} />
 
-      {/* Sidebar (Explorer) */}
-      <aside className="sidebar-explorer" style={{ 
-        width: '260px', 
-        background: 'var(--bg-secondary)', 
-        borderRight: '1px solid var(--mat-border)',
-        display: 'flex',
-        flexDirection: 'column',
-        zIndex: 10
-      }}>
-        <div style={{ padding: '24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--mat-border)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Terminal size={20} color="var(--accent-primary)" />
-            <span style={{ fontWeight: 700, fontFamily: 'var(--font-heading)', fontSize: '18px', letterSpacing: '-0.02em' }}>Ayush_OS</span>
-          </div>
-          <ThemeToggle />
-        </div>
-        
-        <nav aria-label="Portfolio sections" style={{ padding: '16px 12px', flex: 1, overflowY: 'auto' }}>
-          <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '12px', paddingLeft: '12px' }}>
-            Explorer
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            {tabs.map(tab => (
-              <button
-                key={tab.id}
-                onClick={() => handleTabChange(tab.id)}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  padding: '10px 12px',
-                  borderRadius: '6px',
-                  background: activeTab === tab.id ? 'var(--mat-border)' : 'transparent',
-                  color: activeTab === tab.id ? 'var(--text-primary)' : 'var(--text-secondary)',
-                  border: 'none',
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                  fontSize: '14px',
-                  fontWeight: activeTab === tab.id ? 600 : 500,
-                  transition: 'all 0.2s ease',
-                  width: '100%'
-                }}
-                onMouseOver={e => { if (activeTab !== tab.id) { e.currentTarget.style.background = 'var(--mat-surface)'; e.currentTarget.style.color = 'var(--text-primary)'; } }}
-                onMouseOut={e => { if (activeTab !== tab.id) { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--text-secondary)'; } }}
-              >
-                {tab.icon}
-                {tab.label}
+      <main>
+        <DashboardSection />
+        <TechMarquee />
+
+        <ProjectsSection onSelectArchitecture={(proj) => setActiveArch(proj)} />
+        <div className="section-divider" />
+
+        <ExperienceSection />
+        <div className="section-divider" />
+
+        <AboutSection />
+        <div className="section-divider" />
+
+        <SkillsSection />
+        <div className="section-divider" />
+
+        <AchievementsSection />
+        <div className="section-divider" />
+
+        <GitHubActivity />
+        <div className="section-divider" />
+
+        <GlimpsesSection />
+        <div className="section-divider" />
+
+        <TerminalPlayground onSelectArchitecture={(proj) => setActiveArch(proj)} />
+
+        {/* Contact CTA Section */}
+        <section id="contact" className="section-wrapper section-wrapper--compact reveal">
+          <div className="surface-card contact-cta-card">
+            <span className="section-eyebrow" style={{ marginBottom: '-4px' }}>
+              Get In Touch
+            </span>
+            <h2>
+              Let&apos;s build something <span className="text-gradient">meaningful</span> together.
+            </h2>
+            <p>
+              I&apos;m always excited to discuss software engineering roles, AI product ideas, or interesting
+              collaborations.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px', marginTop: '6px' }}>
+              <a href={`mailto:${profileData.email}`} className="btn btn-primary">
+                <Mail size={16} /> Say Hello
+              </a>
+              <button type="button" onClick={handleCopyEmail} className="btn btn-secondary">
+                {copiedEmail ? (
+                  <>
+                    <Check size={15} color="var(--accent-emerald)" /> Copied {profileData.email}
+                  </>
+                ) : (
+                  <>
+                    <Copy size={15} /> Copy Email
+                  </>
+                )}
               </button>
-            ))}
-          </div>
-        </nav>
-
-        <div style={{ padding: '16px', borderTop: '1px solid var(--mat-border)' }}>
-          <a href="/assets/docs/Ayush_Raj_Resume.pdf" target="_blank" rel="noreferrer" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', gap: '8px' }}>
-            <Download size={16} /> Open Resume
-          </a>
-        </div>
-        
-        <div style={{ padding: '16px', borderTop: '1px solid var(--mat-border)', fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10b981' }}></div>
-          System Online
-        </div>
-      </aside>
-
-      {/* Main Content Area */}
-      <main className="main-content-area" style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-        
-        {/* Topbar (Tabs) */}
-        <div className="desktop-topbar" style={{ 
-          height: '48px', 
-          background: 'var(--bg-tertiary)', 
-          borderBottom: '1px solid var(--mat-border)',
-          display: 'flex',
-          alignItems: 'center',
-          padding: '0 16px',
-          gap: '4px'
-        }}>
-          {tabs.filter(t => t.id === activeTab).map(tab => (
-            <div key={tab.id} style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '8px 16px',
-              background: 'var(--bg-primary)',
-              borderTop: '2px solid var(--accent-primary)',
-              borderLeft: '1px solid var(--mat-border)',
-              borderRight: '1px solid var(--mat-border)',
-              borderBottom: '1px solid transparent',
-              color: 'var(--text-primary)',
-              fontSize: '13px',
-              fontWeight: 500,
-              borderTopLeftRadius: '4px',
-              borderTopRightRadius: '4px',
-              transform: 'translateY(1px)' // cover bottom border
-            }}>
-              {tab.icon} {tab.label}
+              <a href={profileData.resume} target="_blank" rel="noreferrer" className="btn btn-secondary">
+                <Download size={15} /> Resume
+              </a>
             </div>
-          ))}
-        </div>
-
-        {/* Desktop Content Viewer */}
-        <div className="desktop-content-viewer" style={{ flex: 1, overflowY: 'auto', position: 'relative' }}>
-          <div style={{ minHeight: '100%' }}>
-            {renderContentForTab(activeTab)}
           </div>
-        </div>
-
-        {/* Mobile Content Viewer (All Sections) */}
-        <div className="mobile-content-viewer" style={{ flex: 1, overflowY: 'auto', position: 'relative' }}>
-          
-          {tabs.map(tab => (
-            <div key={tab.id} id={tab.id} style={{ borderBottom: '1px solid var(--mat-border)' }}>
-              {renderContentForTab(tab.id)}
-            </div>
-          ))}
-          
-          <Footer />
-        </div>
-
+        </section>
       </main>
 
-      <style>{`
-        /* Custom Scrollbar for IDE */
-        ::-webkit-scrollbar {
-          width: 10px;
-          height: 10px;
-        }
-        ::-webkit-scrollbar-track {
-          background: var(--bg-primary);
-        }
-        ::-webkit-scrollbar-thumb {
-          background: var(--mat-border);
-          border: 2px solid var(--bg-primary);
-          border-radius: 6px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-          background: var(--text-muted);
-        }
+      <footer className="site-footer">
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <span className="brand-dot" aria-hidden="true" />
+          <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, color: 'var(--text-primary)' }}>
+            {profileData.name}
+          </span>
+          <span>· © {new Date().getFullYear()}</span>
+        </div>
 
-        /* Mobile Adjustments Handled in index.css */
-      `}</style>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
+          <a href={profileData.github} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            GitHub <ArrowUpRight size={13} />
+          </a>
+          <a href={profileData.linkedin} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            LinkedIn <ArrowUpRight size={13} />
+          </a>
+          <a href={`mailto:${profileData.email}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            Email <ArrowUpRight size={13} />
+          </a>
+        </div>
+      </footer>
+
+      {/* Global Command Palette */}
+      <CommandPalette
+        open={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        onSelectProject={(proj) => setActiveArch(proj)}
+      />
+
+      {/* Shared System Architecture Modal */}
+      {activeArch && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activeArch.title} system architecture`}
+          onClick={() => setActiveArch(null)}
+        >
+          <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'flex-start',
+                gap: '16px',
+                borderBottom: '1px solid var(--border-subtle)',
+                paddingBottom: '14px'
+              }}
+            >
+              <div>
+                <div
+                  style={{
+                    fontSize: '11px',
+                    fontFamily: 'var(--font-mono)',
+                    color: 'var(--accent-primary)',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.1em',
+                    marginBottom: '4px'
+                  }}
+                >
+                  System Architecture
+                </div>
+                <h3 style={{ fontSize: '23px' }}>{activeArch.title}</h3>
+              </div>
+              <button
+                type="button"
+                className="theme-toggle-btn"
+                onClick={() => setActiveArch(null)}
+                aria-label="Close architecture modal"
+              >
+                <X size={17} />
+              </button>
+            </div>
+
+            <div
+              style={{
+                background: 'var(--bg-elevated)',
+                border: '1px solid var(--border-subtle)',
+                borderRadius: 'var(--radius-md)',
+                padding: '16px'
+              }}
+            >
+              <ArchitectureDiagram architecture={activeArch.architecture} title={activeArch.title} />
+            </div>
+
+            {activeArch.problem && (
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                  gap: '12px',
+                  fontSize: '13.5px',
+                  lineHeight: 1.55,
+                  color: 'var(--text-secondary)'
+                }}
+              >
+                <div style={{ padding: '12px 14px', borderRadius: 'var(--radius-md)', background: 'var(--bg-chip)', border: '1px solid var(--border-subtle)' }}>
+                  <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '4px' }}>Problem</strong>
+                  {activeArch.problem}
+                </div>
+                <div style={{ padding: '12px 14px', borderRadius: 'var(--radius-md)', background: 'var(--bg-chip)', border: '1px solid var(--border-subtle)' }}>
+                  <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '4px' }}>Solution</strong>
+                  {activeArch.solution}
+                </div>
+                <div style={{ padding: '12px 14px', borderRadius: 'var(--radius-md)', background: 'var(--bg-chip)', border: '1px solid var(--border-subtle)' }}>
+                  <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '4px' }}>Engineering</strong>
+                  {activeArch.engineering}
+                </div>
+              </div>
+            )}
+
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+              <div className="project-tags">
+                {activeArch.tags.map((tag) => (
+                  <span key={tag} className="tech-chip">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <div style={{ display: 'flex', gap: '10px' }}>
+                {activeArch.demo && (
+                  <a href={activeArch.demo} target="_blank" rel="noreferrer" className="btn btn-primary btn-sm">
+                    Live Demo <ExternalLink size={13} />
+                  </a>
+                )}
+                {activeArch.repo && (
+                  <a href={activeArch.repo} target="_blank" rel="noreferrer" className="btn btn-secondary btn-sm">
+                    <i className="fab fa-github" /> Source
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

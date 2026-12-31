@@ -3,25 +3,38 @@ import { skillsData } from '../../data';
 
 const SkillsSection = () => {
   return (
-    <div className="fade-in" style={{ padding: '24px' }}>
-      <h2 style={{ fontSize: '32px', fontFamily: 'var(--font-heading)', marginBottom: '32px' }}>{">"} System_Capabilities</h2>
-      <div className="bento-grid">
-        {skillsData.map((skillGroup, idx) => (
-          <div key={idx} className="bento-card">
-            <i className={`${skillGroup.icon} bento-icon-bg`}></i>
-            <h3 style={{ fontSize: '20px', marginBottom: '24px', position: 'relative', zIndex: 2, display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <i className={skillGroup.icon} style={{ color: 'var(--accent-primary)' }}></i> 
-              {skillGroup.category}
-            </h3>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', position: 'relative', zIndex: 2 }}>
-              {skillGroup.items.map((item, i) => (
-                <span key={i} className="skill-tag">{item}</span>
+    <section id="skills" className="section-wrapper reveal">
+      <div className="section-header">
+        <span className="section-eyebrow">Capabilities</span>
+        <h2 className="section-title">
+          Technical <span className="text-gradient">stack &amp; tools</span>.
+        </h2>
+        <p className="section-subtitle">
+          Core languages, cloud databases, LLM tooling, robotics frameworks, and deployment infrastructure I use to
+          ship reliable systems.
+        </p>
+      </div>
+
+      <div className="skills-bento">
+        {skillsData.map((group) => (
+          <div key={group.category} className="surface-card skill-card">
+            <div className="skill-card-head">
+              <div className="skill-icon-box">
+                <i className={group.icon} />
+              </div>
+              <h3 className="skill-card-title">{group.category}</h3>
+            </div>
+            <div className="skill-chips-wrap">
+              {group.items.map((item) => (
+                <span key={item} className="tech-chip">
+                  {item}
+                </span>
               ))}
             </div>
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

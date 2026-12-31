@@ -1,156 +1,215 @@
-import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, ExternalLink, Network, X } from 'lucide-react';
+import React, { useState, useMemo } from 'react';
+import { ExternalLink, Network, Sparkles } from 'lucide-react';
 import { projectsData } from '../../data';
-import ArchitectureDiagram from '../ArchitectureDiagram';
 
-const ProjectsSection = () => {
-  const [activeArch, setActiveArch] = useState(null);
+const FILTERS = [
+  { id: 'all', label: 'All Work' },
+  { id: 'ai', label: 'AI / LLM' },
+  { id: 'fullstack', label: 'Full-Stack' },
+  { id: 'robotics', label: 'Robotics' }
+];
 
-  const featuredProjects = projectsData.filter(p => p.featured !== false);
-  const archiveProjects = projectsData.filter(p => p.featured === false);
+const matchesFilter = (proj, filter) => {
+  if (filter === 'all') return true;
+  const hay = `${proj.title} ${proj.tags.join(' ')}`.toLowerCase();
+  if (filter === 'ai') return /ai|ml|groq|openrouter|sarvam|gemini|vit|ocr|llm/.test(hay);
+  if (filter === 'fullstack') return /react|node|express|mongodb|supabase|razorpay/.test(hay);
+  if (filter === 'robotics') return /ros2|gazebo|nav2|slam|robot|rover/.test(hay);
+  return true;
+};
 
-  useEffect(() => {
-    if (!activeArch) return;
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setActiveArch(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeArch]);
+const ProjectsSection = ({ onSelectArchitecture }) => {
+  const [filter, setFilter] = useState('all');
+
+  const featuredProjects = useMemo(
+    () => projectsData.filter((p) => p.featured !== false && matchesFilter(p, filter)),
+    [filter]
+  );
+  const archiveProjects = useMemo(
+    () => projectsData.filter((p) => p.featured === false && matchesFilter(p, filter)),
+    [filter]
+  );
 
   return (
-    <div className="fade-in" style={{ padding: '24px' }}>
-      <h2 style={{ fontSize: '32px', fontFamily: 'var(--font-heading)', marginBottom: '8px' }}>{">"} ls ./projects --featured</h2>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '14px', marginBottom: '28px' }}>
-        Highlighted engineering case studies across AI products, applied ML, and robotics. Click <strong>Architecture</strong> on any project to inspect its system design.
-      </p>
+    <section id="projects" className="section-wrapper reveal">
+      <div className="section-header">
+        <span className="section-eyebrow">Selected Work</span>
+        <h2 className="section-title">
+          Case studies &amp; <span className="text-gradient">shipped systems</span>.
+        </h2>
+        <p className="section-subtitle">
+          Production apps, applied AI pipelines, and autonomous robotics. Click{' '}
+          <strong style={{ color: 'var(--text-primary)' }}>Architecture</strong> on any project to inspect its system
+          design diagram.
+        </p>
+      </div>
 
-      <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-        <button 
-          onClick={() => document.getElementById('projects-gallery').scrollBy({ left: -340, behavior: 'smooth' })}
-          aria-label="Scroll projects left"
-          style={{ 
-            position: 'absolute', 
-            left: '-20px', 
-            zIndex: 10, 
-            width: '40px', 
-            height: '40px', 
-            borderRadius: '50%', 
-            background: 'var(--mat-surface)', 
-            border: '1px solid var(--mat-border)',
-            color: 'var(--text-primary)',
-            display: 'flex', 
-            justifyContent: 'center', 
-            alignItems: 'center',
-            cursor: 'pointer',
-            boxShadow: 'var(--mat-shadow-lg)'
-          }}
-          onMouseOver={e => { e.currentTarget.style.borderColor = 'var(--accent-primary)'; e.currentTarget.style.color = 'var(--accent-primary)'; }}
-          onMouseOut={e => { e.currentTarget.style.borderColor = 'var(--mat-border)'; e.currentTarget.style.color = 'var(--text-primary)'; }}
-        >
-          <ChevronLeft size={20} />
-        </button>
+      <div className="filter-bar" role="tablist" aria-label="Filter projects by domain">
+        {FILTERS.map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            role="tab"
+            aria-selected={filter === f.id}
+            className={`filter-pill ${filter === f.id ? 'active' : ''}`}
+            onClick={() => setFilter(f.id)}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
 
-        <div id="projects-gallery" className="gallery-container" style={{ flex: 1 }}>
-          {featuredProjects.map((proj, idx) => (
-            <div key={idx} className="omni-block gallery-card" style={{ padding: '0', display: 'flex', flexDirection: 'column', background: 'var(--mat-surface)', flexShrink: 0 }}>
-              <div style={{ height: '190px', width: '100%', overflow: 'hidden', borderBottom: '1px solid var(--mat-border)' }}>
-                <img src={proj.image} alt={proj.title} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.3s ease' }} onMouseOver={e => e.currentTarget.style.transform='scale(1.05)'} onMouseOut={e => e.currentTarget.style.transform='scale(1)'} />
+      <div className="projects-spotlight-grid">
+        {featuredProjects.map((proj, idx) => {
+          const isFlagship = filter === 'all' && idx === 0;
+          return (
+            <article
+              key={proj.title}
+              className={`surface-card project-card ${isFlagship ? 'project-card--flagship' : ''}`}
+            >
+              <div className="project-media">
+                <img src={proj.image} alt={proj.title} loading={isFlagship ? 'eager' : 'lazy'} />
+                {isFlagship && (
+                  <span className="project-media-badge">
+                    <Sparkles size={12} color="#fbbf24" /> Flagship Product
+                  </span>
+                )}
+                {!isFlagship && proj.tags?.[0] && (
+                  <span className="project-media-badge">{proj.tags[0]}</span>
+                )}
               </div>
-              <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                <h3 style={{ fontSize: '20px', marginBottom: '12px' }}>{proj.title}</h3>
+
+              <div className="project-body">
+                <div className="project-title-row">
+                  <h3 className="project-title">{proj.title}</h3>
+                  {proj.demo && (
+                    <a
+                      href={proj.demo}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Open ${proj.title} live demo`}
+                      style={{ color: 'var(--text-muted)', display: 'inline-flex', padding: '4px' }}
+                    >
+                      <ExternalLink size={17} />
+                    </a>
+                  )}
+                </div>
+
                 {proj.problem ? (
-                  <div style={{ color: 'var(--text-secondary)', fontSize: '13.5px', lineHeight: 1.55, flex: 1, display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <p style={{ margin: 0 }}><strong style={{ color: 'var(--text-primary)' }}>Problem:</strong> {proj.problem}</p>
-                    <p style={{ margin: 0 }}><strong style={{ color: 'var(--text-primary)' }}>Solution:</strong> {proj.solution}</p>
-                    <p style={{ margin: 0 }}><strong style={{ color: 'var(--text-primary)' }}>Engineering:</strong> {proj.engineering}</p>
+                  <div className="project-details">
+                    <p>
+                      <strong>Problem:</strong> {proj.problem}
+                    </p>
+                    <p>
+                      <strong>Solution:</strong> {proj.solution}
+                    </p>
+                    <p>
+                      <strong>Engineering:</strong> {proj.engineering}
+                    </p>
                   </div>
                 ) : (
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.6, flex: 1 }}>{proj.desc}</p>
+                  <p className="project-details">{proj.desc}</p>
                 )}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', margin: '16px 0' }}>
-                  {proj.tags.map((tag, i) => (
-                    <span key={i} className="badge" style={{ background: 'rgba(255,255,255,0.05)', color: 'var(--text-secondary)', fontSize: '11px' }}>{tag}</span>
+
+                <div className="project-tags">
+                  {proj.tags.slice(0, isFlagship ? 9 : 6).map((tag) => (
+                    <span key={tag} className="tech-chip">
+                      {tag}
+                    </span>
                   ))}
+                  {!isFlagship && proj.tags.length > 6 && (
+                    <span className="tech-chip">+{proj.tags.length - 6}</span>
+                  )}
                 </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+
+                <div className="project-actions">
                   {proj.architecture && (
                     <button
                       type="button"
-                      onClick={() => setActiveArch(proj)}
-                      className="btn btn-secondary"
-                      style={{ width: '100%', padding: '8px', fontSize: '13px', justifyContent: 'center', gap: '6px', borderColor: 'var(--accent-primary)', color: 'var(--accent-primary)' }}
+                      onClick={() => onSelectArchitecture(proj)}
+                      className="btn btn-accent btn-sm"
                     >
-                      <Network size={14} /> View Architecture
+                      <Network size={14} /> Architecture
                     </button>
                   )}
-                  <div style={{ display: 'flex', gap: '12px' }}>
-                    {proj.demo && (
-                      <a href={proj.demo} target="_blank" rel="noreferrer" className="btn btn-primary" style={{ flex: 1, padding: '8px', fontSize: '13px', justifyContent: 'center' }}>Visit <ExternalLink size={14}/></a>
-                    )}
-                    {proj.repo && (
-                      <a href={proj.repo} target="_blank" rel="noreferrer" className="btn btn-secondary" style={{ flex: 1, padding: '8px', fontSize: '13px', justifyContent: 'center' }}>Source <i className="fab fa-github"></i></a>
-                    )}
-                  </div>
+                  {proj.demo && (
+                    <a
+                      href={proj.demo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-primary btn-sm"
+                    >
+                      Live Demo <ExternalLink size={13} />
+                    </a>
+                  )}
+                  {proj.repo && (
+                    <a
+                      href={proj.repo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-secondary btn-sm"
+                    >
+                      <i className="fab fa-github" /> Source
+                    </a>
+                  )}
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
-
-        <button 
-          onClick={() => document.getElementById('projects-gallery').scrollBy({ left: 340, behavior: 'smooth' })}
-          aria-label="Scroll projects right"
-          style={{ 
-            position: 'absolute', 
-            right: '-20px', 
-            zIndex: 10, 
-            width: '40px', 
-            height: '40px', 
-            borderRadius: '50%', 
-            background: 'var(--mat-surface)', 
-            border: '1px solid var(--mat-border)',
-            color: 'var(--text-primary)',
-            display: 'flex', 
-            justifyContent: 'center', 
-            alignItems: 'center',
-            cursor: 'pointer',
-            boxShadow: 'var(--mat-shadow-lg)'
-          }}
-          onMouseOver={e => { e.currentTarget.style.borderColor = 'var(--accent-primary)'; e.currentTarget.style.color = 'var(--accent-primary)'; }}
-          onMouseOut={e => { e.currentTarget.style.borderColor = 'var(--mat-border)'; e.currentTarget.style.color = 'var(--text-primary)'; }}
-        >
-          <ChevronRight size={20} />
-        </button>
+            </article>
+          );
+        })}
       </div>
 
       {archiveProjects.length > 0 && (
-        <div style={{ marginTop: '48px' }}>
-          <h3 style={{ fontSize: '20px', fontFamily: 'var(--font-heading)', marginBottom: '16px', color: 'var(--text-secondary)' }}>
-            {">"} ls ./projects/archive
+        <div style={{ marginTop: '56px' }}>
+          <h3
+            style={{
+              fontSize: '14px',
+              fontFamily: 'var(--font-mono)',
+              textTransform: 'uppercase',
+              letterSpacing: '0.1em',
+              color: 'var(--text-muted)',
+              marginBottom: '16px'
+            }}
+          >
+            More Shipped Projects
           </h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
-            {archiveProjects.map((proj, idx) => (
-              <div key={idx} className="glass-card" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '12px', background: 'var(--mat-surface)' }}>
+          <div className="archive-grid">
+            {archiveProjects.map((proj) => (
+              <div key={proj.title} className="surface-card archive-card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
-                  <h4 style={{ fontSize: '17px', margin: 0 }}>{proj.title}</h4>
-                  <div style={{ display: 'flex', gap: '10px', fontSize: '13px' }}>
+                  <h4 style={{ fontSize: '17px' }}>{proj.title}</h4>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     {proj.demo && (
-                      <a href={proj.demo} target="_blank" rel="noreferrer" style={{ color: 'var(--accent-primary)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <a
+                        href={proj.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{ color: 'var(--accent-primary)', fontSize: '13px', fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                      >
                         Demo <ExternalLink size={12} />
                       </a>
                     )}
                     {proj.repo && (
-                      <a href={proj.repo} target="_blank" rel="noreferrer" style={{ color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        <i className="fab fa-github"></i>
+                      <a
+                        href={proj.repo}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${proj.title} GitHub repository`}
+                        style={{ color: 'var(--text-secondary)', fontSize: '15px' }}
+                      >
+                        <i className="fab fa-github" />
                       </a>
                     )}
                   </div>
                 </div>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '13px', lineHeight: 1.55, margin: 0, flex: 1 }}>{proj.desc}</p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                  {proj.tags.map((tag, i) => (
-                    <span key={i} className="badge" style={{ background: 'rgba(255,255,255,0.05)', color: 'var(--text-secondary)', fontSize: '11px' }}>{tag}</span>
+                <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: 1.58, flex: 1 }}>
+                  {proj.desc}
+                </p>
+                <div className="project-tags">
+                  {proj.tags.map((tag) => (
+                    <span key={tag} className="tech-chip">
+                      {tag}
+                    </span>
                   ))}
                 </div>
               </div>
@@ -158,111 +217,7 @@ const ProjectsSection = () => {
           </div>
         </div>
       )}
-
-      {/* Architecture Diagram Modal */}
-      {activeArch && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${activeArch.title} system architecture`}
-          onClick={() => setActiveArch(null)}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 2000,
-            background: 'rgba(0, 0, 0, 0.72)',
-            backdropFilter: 'blur(6px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '20px'
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              width: '100%',
-              maxWidth: '820px',
-              maxHeight: '90vh',
-              overflowY: 'auto',
-              background: 'var(--bg-primary)',
-              border: '1px solid var(--mat-border)',
-              borderRadius: '16px',
-              padding: '24px',
-              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '20px'
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px', borderBottom: '1px solid var(--mat-border)', paddingBottom: '14px' }}>
-              <div>
-                <div style={{ fontSize: '11px', fontFamily: 'monospace', color: 'var(--accent-primary)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '4px' }}>
-                  System Architecture
-                </div>
-                <h3 style={{ fontSize: '22px', margin: 0 }}>{activeArch.title}</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveArch(null)}
-                aria-label="Close architecture modal"
-                style={{
-                  background: 'var(--mat-surface)',
-                  border: '1px solid var(--mat-border)',
-                  borderRadius: '8px',
-                  width: '34px',
-                  height: '34px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: 'var(--text-primary)',
-                  cursor: 'pointer'
-                }}
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            <div style={{ background: 'var(--mat-surface)', border: '1px solid var(--mat-border)', borderRadius: '12px', padding: '16px' }}>
-              <ArchitectureDiagram architecture={activeArch.architecture} title={activeArch.title} />
-            </div>
-
-            {activeArch.problem && (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', fontSize: '13.5px', lineHeight: 1.55, color: 'var(--text-secondary)' }}>
-                <div style={{ padding: '12px 14px', borderRadius: '10px', background: 'var(--mat-surface)', border: '1px solid var(--mat-border)' }}>
-                  <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '4px' }}>Problem</strong>
-                  {activeArch.problem}
-                </div>
-                <div style={{ padding: '12px 14px', borderRadius: '10px', background: 'var(--mat-surface)', border: '1px solid var(--mat-border)' }}>
-                  <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '4px' }}>Solution</strong>
-                  {activeArch.solution}
-                </div>
-                <div style={{ padding: '12px 14px', borderRadius: '10px', background: 'var(--mat-surface)', border: '1px solid var(--mat-border)' }}>
-                  <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '4px' }}>Engineering</strong>
-                  {activeArch.engineering}
-                </div>
-              </div>
-            )}
-
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                {activeArch.tags.map((tag, i) => (
-                  <span key={i} className="badge" style={{ background: 'rgba(255,255,255,0.05)', color: 'var(--text-secondary)', fontSize: '11px' }}>{tag}</span>
-                ))}
-              </div>
-              <div style={{ display: 'flex', gap: '10px' }}>
-                {activeArch.demo && (
-                  <a href={activeArch.demo} target="_blank" rel="noreferrer" className="btn btn-primary" style={{ padding: '8px 14px', fontSize: '13px', gap: '6px' }}>Visit <ExternalLink size={14} /></a>
-                )}
-                {activeArch.repo && (
-                  <a href={activeArch.repo} target="_blank" rel="noreferrer" className="btn btn-secondary" style={{ padding: '8px 14px', fontSize: '13px', gap: '6px' }}>Source <i className="fab fa-github"></i></a>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+    </section>
   );
 };
 

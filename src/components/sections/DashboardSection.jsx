@@ -1,58 +1,154 @@
-import React from 'react';
-import { Activity, Code2, Award } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { ArrowRight, Download, MapPin, Briefcase, GraduationCap, Sparkles, Clock } from 'lucide-react';
+import { profileData } from '../../data';
 
 const DashboardSection = () => {
+  const [istTime, setIstTime] = useState('');
+
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        }).format(new Date());
+        setIstTime(formatted);
+      } catch {
+        setIstTime('');
+      }
+    };
+    updateClock();
+    const timer = setInterval(updateClock, 30000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <div className="fade-in" style={{ height: '100%', display: 'flex', flexDirection: 'column', padding: '48px', gap: '32px' }}>
-      <div className="hero-text" style={{ fontSize: 'clamp(2rem, 5vw, 4rem)', position: 'relative' }}>
-        <span style={{ display: 'block', color: 'var(--text-secondary)' }}>Ayush Raj.</span>
-        <span className="text-gradient" style={{ display: 'block' }}>Software Engineer.</span>
-        <p style={{ fontSize: 'clamp(0.95rem, 1.4vw, 1.1rem)', color: 'var(--text-secondary)', fontWeight: 400, lineHeight: 1.6, maxWidth: '680px', marginTop: '16px', marginBottom: 0 }}>
-          Focused on building practical software products, AI-powered applications, and intelligent systems — from shipping VectorAI to leading an international Mars Rover team.
+    <section id="hero" className="hero-section">
+      {/* Left: Crisp Value Proposition & CTAs */}
+      <div>
+        <div className="hero-status-pill">
+          <span className="brand-dot" aria-hidden="true" />
+          <span>
+            Currently at <strong>{profileData.currentRole}</strong> · Open to SWE &amp; AI roles
+          </span>
+        </div>
+
+        <h1 className="hero-title">
+          Engineering <span className="text-gradient">AI products</span> &amp; resilient systems.
+        </h1>
+
+        <p className="hero-description">
+          Hi, I&apos;m <strong>{profileData.name}</strong> — a Software Engineer and CSE graduate from{' '}
+          <strong>CUSAT (9.6+ CGPA)</strong>. From shipping <strong>VectorAI</strong> (an end-to-end WhatsApp AI
+          assistant) to leading an international Mars Rover team at the <strong>European Rover Challenge</strong> in
+          Poland, I turn hard engineering problems into working software.
         </p>
-        <div className="system-stats" style={{ position: 'absolute', top: '-20px', right: '0', fontSize: '14px', color: 'var(--accent-primary)', fontFamily: 'monospace', opacity: 0.7 }}>
-          [CPU: 18%] [MEM: 2.1GB]<br/>
-          UPTIME: 99.99%<br/>
-          USER: ROOT
+
+        <div className="hero-cta-row">
+          <a href="#projects" className="btn btn-primary">
+            Explore Selected Work <ArrowRight size={16} />
+          </a>
+          <a
+            href={profileData.resume}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-secondary"
+          >
+            <Download size={15} /> Resume (PDF)
+          </a>
         </div>
-      </div>
-      
-      <div className="bento-grid" style={{ marginTop: 'auto', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
-        <div className="bento-item" style={{ alignItems: 'center', textAlign: 'center', gap: '8px', background: 'rgba(99, 102, 241, 0.05)' }}>
-          <Activity size={32} color="var(--accent-primary)" />
-          <h3 style={{ fontSize: '24px', margin: 0 }}>250+</h3>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', margin: 0 }}>Problems Solved</p>
-        </div>
-        <div className="bento-item" style={{ alignItems: 'center', textAlign: 'center', gap: '8px', background: 'rgba(16, 185, 129, 0.05)' }}>
-          <Code2 size={32} color="#10b981" />
-          <h3 style={{ fontSize: '24px', margin: 0 }}>7</h3>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', margin: 0 }}>Projects Shipped</p>
-        </div>
-        <div className="bento-item" style={{ alignItems: 'center', textAlign: 'center', gap: '8px', background: 'rgba(245, 158, 11, 0.05)' }}>
-          <Award size={32} color="#f59e0b" />
-          <h3 style={{ fontSize: '24px', margin: 0 }}>9.6</h3>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', margin: 0 }}> School of Engineering, CUSAT - CSE (2022-2026) CGPA </p>
+
+        <div className="hero-socials">
+          <a
+            href={profileData.github}
+            target="_blank"
+            rel="noreferrer"
+            className="social-icon-btn"
+            aria-label="GitHub"
+            title="GitHub"
+          >
+            <i className="fab fa-github" />
+          </a>
+          <a
+            href={profileData.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="social-icon-btn"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+          >
+            <i className="fab fa-linkedin" />
+          </a>
+          <a
+            href={`mailto:${profileData.email}`}
+            className="social-icon-btn"
+            aria-label="Email"
+            title={profileData.email}
+          >
+            <i className="fas fa-envelope" />
+          </a>
+          <a
+            href={profileData.instagram}
+            target="_blank"
+            rel="noreferrer"
+            className="social-icon-btn"
+            aria-label="Instagram"
+            title="Instagram"
+          >
+            <i className="fab fa-instagram" />
+          </a>
         </div>
       </div>
 
-      <div className="glass-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-          <div style={{ width: '70px', height: '70px', borderRadius: '50%', overflow: 'hidden', border: '2px solid var(--accent-primary)', padding: '2px', flexShrink: 0 }}>
-            <img src="/assets/images/Ayush_Raj_CodeCrew.png" alt="Ayush Raj" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
+      {/* Right: Proof-of-Work Bento */}
+      <div className="hero-visual">
+        <div className="surface-card identity-card">
+          <div className="identity-top">
+            <div className="identity-avatar">
+              <img src={profileData.avatar} alt={profileData.name} />
+            </div>
+            <div className="identity-meta">
+              <h2>{profileData.name}</h2>
+              <p>Software Engineer · Full-Stack, AI/ML &amp; Robotics</p>
+            </div>
           </div>
-          <div>
-            <h3 style={{ fontSize: '20px', margin: '0 0 4px 0' }}>Ayush Raj</h3>
-            <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: '14px' }}>Software Engineer @ IBM · AI/ML &amp; Full-Stack</p>
+
+          <div className="identity-tag-row">
+            <span className="identity-tag">
+              <Briefcase size={12} color="var(--accent-primary)" /> IBM India (HDM-Db2)
+            </span>
+            <span className="identity-tag">
+              <GraduationCap size={12} color="var(--accent-emerald)" /> CUSAT &apos;26
+            </span>
+            <span className="identity-tag">
+              <Sparkles size={12} color="var(--accent-amber)" /> 2x Hackathon Winner
+            </span>
+            <span className="identity-tag">
+              <MapPin size={12} color="var(--accent-cyan)" /> {profileData.location}
+            </span>
+            {istTime && (
+              <span className="identity-tag">
+                <Clock size={12} color="var(--accent-primary)" /> {istTime} IST
+              </span>
+            )}
           </div>
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '12px' }}>
-          <a href="https://github.com/ar1701" target="_blank" rel="noreferrer" className="btn btn-secondary" title="GitHub"><i className="fab fa-github" style={{fontSize: '18px'}}></i></a>
-          <a href="https://linkedin.com/in/ayush-raj17" target="_blank" rel="noreferrer" className="btn btn-secondary" title="LinkedIn"><i className="fab fa-linkedin" style={{fontSize: '18px'}}></i></a>
-          <a href="https://www.instagram.com/ayushraj_17/" target="_blank" rel="noreferrer" className="btn btn-secondary" title="Instagram"><i className="fab fa-instagram" style={{fontSize: '18px'}}></i></a>
-          <a href="mailto:ayushrajj30@gmail.com" className="btn btn-secondary" title="Email"><i className="fas fa-envelope" style={{fontSize: '18px'}}></i></a>
+
+        <div className="hero-stats-grid">
+          {profileData.stats.map((stat, idx) => (
+            <div key={idx} className="surface-card hero-stat-card">
+              <span className="hero-stat-value" style={{ color: stat.accent }}>
+                {stat.value}
+              </span>
+              <span className="hero-stat-label">{stat.label}</span>
+              <span className="hero-stat-sub">{stat.sub}</span>
+            </div>
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

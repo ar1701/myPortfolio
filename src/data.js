@@ -1,3 +1,71 @@
+export const profileData = {
+  name: "Ayush Raj",
+  role: "Software Engineer",
+  tagline: "Building AI-powered products, scalable backends, and intelligent systems.",
+  currentRole: "IBM · HDM-Db2",
+  education: "B.Tech CSE · School of Engineering, CUSAT",
+  cgpa: "9.6+",
+  graduation: "2022 – 2026",
+  location: "India",
+  email: "ayushrajj30@gmail.com",
+  github: "https://github.com/ar1701",
+  linkedin: "https://www.linkedin.com/in/ayush-raj-b5145b252/",
+  instagram: "https://www.instagram.com/ayushraj_17/",
+  resume: "/assets/docs/Ayush_Raj_Resume.pdf",
+  avatar: "/assets/images/Ayush_Raj_CodeCrew.png",
+  stats: [
+    { value: "9.6+", label: "CGPA", sub: "CSE, CUSAT", accent: "#6366f1" },
+    { value: "#18", label: "World Rank", sub: "ERC 2024 Poland", accent: "#f59e0b" },
+    { value: "5", label: "Internships", sub: "IBM, Smartcard & more", accent: "#10b981" },
+    { value: "250+", label: "DSA Solved", sub: "7 Projects Shipped", accent: "#3b82f6" }
+  ]
+};
+
+export const glimpsesData = [
+  {
+    src: "/assets/glimpses/one.jpeg",
+    title: "Make-a-Ton Hackathon Winner",
+    subtitle: "3rd Place Overall & Hack-for-CUSAT Track Winner",
+    tag: "Hackathon",
+    orientation: "portrait"
+  },
+  {
+    src: "/assets/glimpses/two.jpeg",
+    title: "Accenture Jury Choice Award",
+    subtitle: "Winner for Preventive AI · Innovation Challenge",
+    tag: "Award",
+    orientation: "square"
+  },
+  {
+    src: "/assets/glimpses/three.jpeg",
+    title: "Accenture Appreciation Certificate",
+    subtitle: "Recognition for Preventive AI Innovation",
+    tag: "Certificate",
+    orientation: "portrait"
+  },
+  {
+    src: "/assets/glimpses/four.jpeg",
+    title: "Novathon — Thrissur Hackathon",
+    subtitle: "First Place Winner",
+    tag: "1st Place",
+    orientation: "square"
+  },
+  {
+    src: "/assets/glimpses/five.jpeg",
+    title: "Build with AI — GDG Hackathon",
+    subtitle: "First Hackathon · First Place Winner",
+    tag: "1st Place",
+    orientation: "square"
+  },
+  {
+    src: "/assets/glimpses/six.jpeg",
+    title: "Team HORIZON · ERC 2024 Poland",
+    subtitle: "Represented India · 18th Rank Worldwide",
+    tag: "Global · #18",
+    orientation: "landscape"
+  }
+];
+
 export const aboutData = {
   text1: "I'm a Software Engineer focused on building practical software products, AI-powered applications, and intelligent systems. A CSE graduate from School of Engineering, CUSAT with a 9.6+ CGPA, I've worked across full-stack development, machine learning, embedded systems, and robotics.",
   text2: "From shipping VectorAI — an end-to-end WhatsApp AI study assistant — to leading an international Mars Rover competition team at the European Rover Challenge in Poland, I enjoy solving complex engineering problems and turning ideas into working systems.",

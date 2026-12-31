@@ -1,204 +1,264 @@
 import React, { useState, useEffect } from 'react';
-import { Camera, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Maximize2, Award, Pause, Play } from 'lucide-react';
+import { glimpsesData } from '../../data';
 
-const numberToWord = (num) => {
-  const ones = ['','one','two','three','four','five','six','seven','eight','nine'];
-  const tens = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
-  const teens = ['ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
-  if (num < 10) return ones[num];
-  if (num < 20) return teens[num - 10];
-  return tens[Math.floor(num / 10)] + (num % 10 !== 0 ? ones[num % 10] : '');
-};
-
-const checkImage = (src) => new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(src);
-    img.onerror = reject;
-    img.src = src;
-});
+const AUTO_SCROLL_MS = 3700; // 0.9s smooth transition + ~2.8s viewing pause
 
 const GlimpsesSection = () => {
-    const [images, setImages] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
-    // Auto-scroll
-    useEffect(() => {
-        if (images.length === 0) return;
-        const interval = setInterval(() => {
-            setCurrentIndex((prev) => (prev + 1) % images.length);
-        }, 4000);
-        return () => clearInterval(interval);
-    }, [images.length]);
+  const isAutoPaused = paused || hovered || lightboxOpen;
 
-    const nextImage = () => setCurrentIndex((prev) => (prev + 1) % images.length);
-    const prevImage = () => setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+  // Auto-advance every 3 seconds, infinite loop
+  useEffect(() => {
+    if (isAutoPaused) return;
+    const timer = setInterval(() => {
+      setCurrentIdx((prev) => (prev + 1) % glimpsesData.length);
+    }, AUTO_SCROLL_MS);
+    return () => clearInterval(timer);
+  }, [isAutoPaused, currentIdx]);
 
-    useEffect(() => {
-        let isMounted = true;
-        const loadGlimpses = async () => {
-            let foundImages = [];
-            let num = 1;
-            let consecutiveFailures = 0;
-            const exts = ['jpeg', 'png', 'jpg', 'webp'];
+  // Keyboard navigation in lightbox
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxOpen(false);
+      if (e.key === 'ArrowRight') setCurrentIdx((prev) => (prev + 1) % glimpsesData.length);
+      if (e.key === 'ArrowLeft') setCurrentIdx((prev) => (prev - 1 + glimpsesData.length) % glimpsesData.length);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxOpen]);
 
-            // Check up to 50 images sequentially
-            while (consecutiveFailures < 3 && num <= 50) {
-                const word = numberToWord(num);
-                let found = false;
-                for (let ext of exts) {
-                    const src = `/assets/glimpses/${word}.${ext}`;
-                    try {
-                        await checkImage(src);
-                        if (isMounted) {
-                            foundImages.push(src);
-                            // Update state progressively so images appear as they are found
-                            setImages([...foundImages]);
-                        }
-                        found = true;
-                        consecutiveFailures = 0;
-                        break; // Stop checking other extensions for this number
-                    } catch (e) {
-                        // ignore and try next extension
-                    }
-                }
-                if (!found) {
-                    consecutiveFailures++;
-                }
-                num++;
-            }
-            if (isMounted) setLoading(false);
-        };
-        loadGlimpses();
-        return () => { isMounted = false; };
-    }, []);
+  const goPrev = () => setCurrentIdx((prev) => (prev - 1 + glimpsesData.length) % glimpsesData.length);
+  const goNext = () => setCurrentIdx((prev) => (prev + 1) % glimpsesData.length);
 
-    return (
-        <div style={{ padding: '32px', maxWidth: '1000px', margin: '0 auto' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
-                <Camera size={24} color="var(--accent-primary)" />
-                <h2 style={{ fontSize: '24px', fontWeight: 600, fontFamily: 'var(--font-heading)' }}>Glimpses</h2>
-            </div>
-            
-            <p style={{ color: 'var(--text-secondary)', marginBottom: '32px', lineHeight: 1.6 }}>
-                A visual journey through events, experiences, and memorable moments.
-            </p>
+  const current = glimpsesData[currentIdx];
 
-            {loading && images.length === 0 && (
-                <div style={{ color: 'var(--text-muted)', fontStyle: 'italic', padding: '20px 0' }}>
-                    Scanning /public/assets/glimpses for images...
-                </div>
-            )}
-
-            {!loading && images.length === 0 && (
-                <div style={{ color: 'var(--text-muted)', fontStyle: 'italic', padding: '20px 0', border: '1px dashed var(--mat-border)', borderRadius: '8px', textAlign: 'center' }}>
-                    No glimpses found. <br />
-                    Add images to <code>public/assets/glimpses/</code> using names like <code>one.jpeg</code>, <code>two.png</code>, etc.
-                </div>
-            )}
-
-            {images.length > 0 && (
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px' }}>
-                    <div style={{
-                        position: 'relative',
-                        width: '100%',
-                        maxWidth: '700px',
-                        aspectRatio: '16/10',
-                        borderRadius: '16px',
-                        overflow: 'hidden',
-                        border: '1px solid var(--mat-border)',
-                        background: 'var(--bg-secondary)',
-                        boxShadow: '0 8px 24px rgba(0,0,0,0.15)'
-                    }}>
-                        <img 
-                            key={images[currentIndex]} 
-                            src={images[currentIndex]} 
-                            alt={`Glimpse ${currentIndex + 1}`} 
-                            style={{
-                                width: '100%',
-                                height: '100%',
-                                objectFit: 'cover',
-                                animation: 'fadeIn 0.5s ease-in-out'
-                            }}
-                        />
-                        <button 
-                            onClick={prevImage}
-                            style={{
-                                position: 'absolute',
-                                left: '16px',
-                                top: '50%',
-                                transform: 'translateY(-50%)',
-                                background: 'rgba(0,0,0,0.6)',
-                                color: 'white',
-                                border: 'none',
-                                borderRadius: '50%',
-                                width: '40px',
-                                height: '40px',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                cursor: 'pointer',
-                                backdropFilter: 'blur(4px)',
-                                transition: 'background 0.2s'
-                            }}
-                            onMouseOver={e => e.currentTarget.style.background = 'rgba(0,0,0,0.8)'}
-                            onMouseOut={e => e.currentTarget.style.background = 'rgba(0,0,0,0.6)'}
-                        >
-                            <ChevronLeft size={24} />
-                        </button>
-                        <button 
-                            onClick={nextImage}
-                            style={{
-                                position: 'absolute',
-                                right: '16px',
-                                top: '50%',
-                                transform: 'translateY(-50%)',
-                                background: 'rgba(0,0,0,0.6)',
-                                color: 'white',
-                                border: 'none',
-                                borderRadius: '50%',
-                                width: '40px',
-                                height: '40px',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                cursor: 'pointer',
-                                backdropFilter: 'blur(4px)',
-                                transition: 'background 0.2s'
-                            }}
-                            onMouseOver={e => e.currentTarget.style.background = 'rgba(0,0,0,0.8)'}
-                            onMouseOut={e => e.currentTarget.style.background = 'rgba(0,0,0,0.6)'}
-                        >
-                            <ChevronRight size={24} />
-                        </button>
-                    </div>
-                    
-                    <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center' }}>
-                        {images.map((_, idx) => (
-                            <div 
-                                key={idx}
-                                onClick={() => setCurrentIndex(idx)}
-                                style={{
-                                    width: idx === currentIndex ? '24px' : '8px',
-                                    height: '8px',
-                                    borderRadius: '4px',
-                                    background: idx === currentIndex ? 'var(--accent-primary)' : 'var(--text-muted)',
-                                    cursor: 'pointer',
-                                    transition: 'all 0.3s ease'
-                                }}
-                            />
-                        ))}
-                    </div>
-                    <style>{`
-                        @keyframes fadeIn {
-                            from { opacity: 0; transform: scale(1.02); }
-                            to { opacity: 1; transform: scale(1); }
-                        }
-                    `}</style>
-                </div>
-            )}
+  return (
+    <section id="glimpses" className="section-wrapper reveal">
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'flex-end',
+          gap: '20px',
+          flexWrap: 'wrap',
+          marginBottom: '32px'
+        }}
+      >
+        <div className="section-header" style={{ marginBottom: 0 }}>
+          <span className="section-eyebrow">Glimpses</span>
+          <h2 className="section-title">
+            Moments from <span className="text-gradient">the journey</span>.
+          </h2>
+          <p className="section-subtitle">
+            Hackathon victories, global robotics in Poland, and recognition awards — auto-advancing every 3 seconds.
+          </p>
         </div>
-    );
+
+        <div className="glimpse-controls">
+          <span className="glimpse-counter">
+            {String(currentIdx + 1).padStart(2, '0')} / {String(glimpsesData.length).padStart(2, '0')}
+          </span>
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={() => setPaused((p) => !p)}
+            aria-label={paused ? 'Resume auto-scroll' : 'Pause auto-scroll'}
+            title={paused ? 'Resume auto-scroll' : 'Pause auto-scroll'}
+          >
+            {paused ? <Play size={14} /> : <Pause size={14} />}
+          </button>
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={goPrev}
+            aria-label="Previous glimpse"
+          >
+            <ChevronLeft size={16} />
+          </button>
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={goNext}
+            aria-label="Next glimpse"
+          >
+            <ChevronRight size={16} />
+          </button>
+        </div>
+      </div>
+
+      <div
+        className={`surface-card glimpse-single-card glimpse-single-card--${current.orientation || 'square'}`}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
+        <div className="glimpse-single-stage" onClick={() => setLightboxOpen(true)}>
+          {/* Ambient color-matched blurred backdrop */}
+          <img
+            key={`bg-${current.src}`}
+            src={current.src}
+            alt=""
+            aria-hidden="true"
+            className="glimpse-single-backdrop"
+          />
+
+          {/* Crisp, completely uncropped foreground photo */}
+          <img
+            key={`fg-${current.src}`}
+            src={current.src}
+            alt={`${current.title} — ${current.subtitle}`}
+            className="glimpse-single-foreground"
+          />
+
+          <span className="glimpse-pill">
+            <Award size={12} />
+            {current.tag}
+          </span>
+
+          <button
+            type="button"
+            className="glimpse-expand-btn"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightboxOpen(true);
+            }}
+            aria-label={`Expand ${current.title}`}
+            style={{ opacity: 1, transform: 'scale(1)' }}
+          >
+            <Maximize2 size={14} />
+          </button>
+
+          <button
+            type="button"
+            className="lightbox-arrow lightbox-arrow--prev"
+            onClick={(e) => {
+              e.stopPropagation();
+              goPrev();
+            }}
+            aria-label="Previous photo"
+          >
+            <ChevronLeft size={20} />
+          </button>
+
+          <button
+            type="button"
+            className="lightbox-arrow lightbox-arrow--next"
+            onClick={(e) => {
+              e.stopPropagation();
+              goNext();
+            }}
+            aria-label="Next photo"
+          >
+            <ChevronRight size={20} />
+          </button>
+
+          {/* Animated 3s progress bar */}
+          <div className="glimpse-progress-track" aria-hidden="true">
+            <div
+              key={`${currentIdx}-${isAutoPaused ? 'paused' : 'run'}`}
+              className={`glimpse-progress-fill ${isAutoPaused ? 'paused' : ''}`}
+            />
+          </div>
+        </div>
+
+        <div className="glimpse-single-footer">
+          <div>
+            <h3 className="glimpse-single-title">{current.title}</h3>
+            <p className="glimpse-single-subtitle">{current.subtitle}</p>
+          </div>
+
+          <div className="lightbox-thumbs">
+            {glimpsesData.map((thumb, i) => (
+              <button
+                key={thumb.src}
+                type="button"
+                onClick={() => setCurrentIdx(i)}
+                className={`lightbox-thumb ${i === currentIdx ? 'active' : ''}`}
+                aria-label={`Show ${thumb.title}`}
+              >
+                <img src={thumb.src} alt="" />
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Fullscreen Lightbox */}
+      {lightboxOpen && (
+        <div
+          className="modal-backdrop"
+          onClick={() => setLightboxOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={current.title}
+        >
+          <div className="lightbox-panel" onClick={(e) => e.stopPropagation()}>
+            <div className="lightbox-stage">
+              <img src={current.src} alt="" aria-hidden="true" className="lightbox-backdrop" />
+              <img src={current.src} alt={current.title} className="lightbox-image" />
+              <button
+                type="button"
+                className="lightbox-arrow lightbox-arrow--prev"
+                onClick={goPrev}
+                aria-label="Previous image"
+              >
+                <ChevronLeft size={20} />
+              </button>
+              <button
+                type="button"
+                className="lightbox-arrow lightbox-arrow--next"
+                onClick={goNext}
+                aria-label="Next image"
+              >
+                <ChevronRight size={20} />
+              </button>
+              <button
+                type="button"
+                className="lightbox-close"
+                onClick={() => setLightboxOpen(false)}
+                aria-label="Close lightbox"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="lightbox-meta">
+              <div>
+                <div className="glimpse-tag" style={{ color: 'var(--accent-primary)', marginBottom: '2px' }}>
+                  {current.tag} · {currentIdx + 1} / {glimpsesData.length}
+                </div>
+                <div style={{ fontFamily: 'var(--font-heading)', fontSize: '18px', fontWeight: 700 }}>
+                  {current.title}
+                </div>
+                <div style={{ fontSize: '13.5px', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                  {current.subtitle}
+                </div>
+              </div>
+
+              <div className="lightbox-thumbs">
+                {glimpsesData.map((thumb, i) => (
+                  <button
+                    key={thumb.src}
+                    type="button"
+                    onClick={() => setCurrentIdx(i)}
+                    className={`lightbox-thumb ${i === currentIdx ? 'active' : ''}`}
+                    aria-label={`View ${thumb.title}`}
+                  >
+                    <img src={thumb.src} alt="" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
 };
 
 export default GlimpsesSection;
