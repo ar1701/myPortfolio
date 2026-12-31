@@ -36,7 +36,7 @@ const DashboardSection = () => {
         </div>
 
         <h1 className="hero-title">
-          Engineering <span className="text-gradient">AI products</span> &amp; resilient systems.
+          Building <span className="text-gradient">AI products</span> &amp; intelligent systems.
         </h1>
 
         <p className="hero-description">
