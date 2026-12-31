@@ -203,7 +203,7 @@ export const projectsData = [
     engineering: "Architected the Node.js/Express REST backend, MongoDB Atlas persistence, and Gemini/Vertex AI prompt workflows for multi-tool generation.",
     demo: "https://saarthi-edu-ai.vercel.app/",
     repo: "https://github.com/ar1701/Saarthi",
-    image: "/assets/images/Diksha_logo.jpeg",
+    image: "/assets/images/saarthi_logo.svg",
     tags: ["React", "Node.js", "Express.js", "MongoDB Atlas", "OpenRouter AI", "Tailwind CSS"],
     architecture: {
       layers: [
@@ -246,7 +246,7 @@ export const projectsData = [
     engineering: "Integrated Gemini Vision classification with a Node.js/Express API, MongoDB Atlas, Socket.io real-time updates, and Cloudinary media storage.",
     demo: "https://wastebuddy.vercel.app/",
     repo: "https://github.com/ar1701/WasteBuddy",
-    image: "/assets/images/WasteBuddy_Logo.jpeg",
+    image: "/assets/images/wastebuddy_logo.svg",
     tags: ["React", "Node.js", "Express.js", "Socket.io", "OpenRouter AI", "MongoDB Atlas", "Cloudinary"],
     architecture: {
       layers: [

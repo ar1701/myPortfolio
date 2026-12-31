@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Saarthi Logo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="55%" stop-color="#0b2926" />
+      <stop offset="100%" stop-color="#064e3b" />
+    </linearGradient>
+    <linearGradient id="badgeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bgGrad)" />
+  <rect width="800" height="500" fill="url(#glow)" />
+
+  <!-- Subtle dot grid -->
+  <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.1" fill="#6ee7b7" fill-opacity="0.14" />
+  </pattern>
+  <rect width="800" height="500" fill="url(#dots)" />
+
+  <!-- Actual Saarthi Navbar Brand Lockup -->
+  <g transform="translate(215, 192)">
+    <!-- 3D Rounded Icon Badge (from-emerald-400 to-teal-600 + border-b emerald-800) -->
+    <rect x="0" y="6" width="96" height="96" rx="28" fill="#065f46" />
+    <rect x="0" y="0" width="96" height="94" rx="28" fill="url(#badgeGrad)" />
+
+    <!-- Lucide GraduationCap icon -->
+    <g transform="translate(20, 19) scale(2.33)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+      <path d="M22 10v6" />
+      <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+    </g>
+
+    <!-- Wordmark -->
+    <text
+      x="122"
+      y="67"
+      fill="#34d399"
+      font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif"
+      font-size="72"
+      font-weight="800"
+      letter-spacing="-2"
+    >Saarthi</text>
+  </g>
+
+  <text
+    x="400"
+    y="344"
+    text-anchor="middle"
+    fill="#a7f3d0"
+    fill-opacity="0.82"
+    font-family="'JetBrains Mono', ui-monospace, monospace"
+    font-size="17"
+    font-weight="500"
+    letter-spacing="2.2"
+  >AI-POWERED MULTILINGUAL LEARNING</text>
+</svg>

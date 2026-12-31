@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { ExternalLink, Network, Sparkles } from 'lucide-react';
+import { ExternalLink, Network, Sparkles, ChevronDown } from 'lucide-react';
 import { projectsData } from '../../data';
 
 const FILTERS = [
@@ -20,6 +20,11 @@ const matchesFilter = (proj, filter) => {
 
 const ProjectsSection = ({ onSelectArchitecture }) => {
   const [filter, setFilter] = useState('all');
+  const [expandedMap, setExpandedMap] = useState({});
+
+  const toggleProject = (title) => {
+    setExpandedMap((prev) => ({ ...prev, [title]: !prev[title] }));
+  };
 
   const featuredProjects = useMemo(
     () => projectsData.filter((p) => p.featured !== false && matchesFilter(p, filter)),
@@ -67,8 +72,20 @@ const ProjectsSection = ({ onSelectArchitecture }) => {
               key={proj.title}
               className={`surface-card project-card ${isFlagship ? 'project-card--flagship' : ''}`}
             >
-              <div className="project-media">
-                <img src={proj.image} alt={proj.title} loading={isFlagship ? 'eager' : 'lazy'} />
+              <div
+                className="project-media"
+                style={proj.imageBg ? { background: proj.imageBg } : undefined}
+              >
+                <img
+                  src={proj.image}
+                  alt={proj.title}
+                  loading={isFlagship ? 'eager' : 'lazy'}
+                  style={
+                    proj.imageFit === 'contain'
+                      ? { objectFit: 'contain', padding: '14px' }
+                      : undefined
+                  }
+                />
                 {isFlagship && (
                   <span className="project-media-badge">
                     <Sparkles size={12} color="#fbbf24" /> Flagship Product
@@ -96,16 +113,33 @@ const ProjectsSection = ({ onSelectArchitecture }) => {
                 </div>
 
                 {proj.problem ? (
-                  <div className="project-details">
-                    <p>
-                      <strong>Problem:</strong> {proj.problem}
-                    </p>
-                    <p>
-                      <strong>Solution:</strong> {proj.solution}
-                    </p>
-                    <p>
-                      <strong>Engineering:</strong> {proj.engineering}
-                    </p>
+                  <div className={`project-details-wrap ${expandedMap[proj.title] ? 'is-expanded' : ''}`}>
+                    <div className="project-details">
+                      <p>
+                        <strong>Problem:</strong> {proj.problem}
+                      </p>
+                      <p>
+                        <strong>Solution:</strong> {proj.solution}
+                      </p>
+                      <p>
+                        <strong>Engineering:</strong> {proj.engineering}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      className="project-details-toggle"
+                      onClick={() => toggleProject(proj.title)}
+                      aria-expanded={Boolean(expandedMap[proj.title])}
+                    >
+                      <span>{expandedMap[proj.title] ? 'Hide details' : 'Read details'}</span>
+                      <ChevronDown
+                        size={14}
+                        style={{
+                          transform: expandedMap[proj.title] ? 'rotate(180deg)' : 'rotate(0deg)',
+                          transition: 'transform 0.25s ease'
+                        }}
+                      />
+                    </button>
                   </div>
                 ) : (
                   <p className="project-details">{proj.desc}</p>

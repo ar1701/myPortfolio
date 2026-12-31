@@ -5,7 +5,7 @@ const HIGHLIGHTS = [
   'ERC Poland · World Rank #18',
   'VectorAI',
   '9.6+ CGPA · CUSAT',
-  '2x Hackathon Winner',
+  '5x Hackathon Winner',
   'React & Node.js',
   'ROS2 · SLAM · Nav2',
   'PostgreSQL & MongoDB',

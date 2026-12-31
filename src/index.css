@@ -891,6 +891,24 @@ img {
   font-size: 28px;
 }
 
+.project-details-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.project-details-toggle {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-primary);
+  padding: 2px 0;
+}
+
 .project-details {
   display: flex;
   flex-direction: column;
@@ -899,6 +917,15 @@ img {
   line-height: 1.58;
   color: var(--text-secondary);
   flex: 1;
+}
+
+@media (max-width: 768px) {
+  .project-details-wrap:not(.is-expanded) .project-details {
+    display: none;
+  }
+  .project-details-toggle {
+    display: inline-flex;
+  }
 }
 
 .project-details strong {

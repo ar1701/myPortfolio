@@ -123,7 +123,7 @@ const DashboardSection = () => {
               <GraduationCap size={12} color="var(--accent-emerald)" /> CUSAT &apos;26
             </span>
             <span className="identity-tag">
-              <Sparkles size={12} color="var(--accent-amber)" /> 2x Hackathon Winner
+              <Sparkles size={12} color="var(--accent-amber)" /> 5x Hackathon Winner
             </span>
             <span className="identity-tag">
               <MapPin size={12} color="var(--accent-cyan)" /> {profileData.location}
