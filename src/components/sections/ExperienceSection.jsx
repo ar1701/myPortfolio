@@ -3,7 +3,7 @@ import { Award, ChevronDown, Building, Globe } from 'lucide-react';
 import { experienceData } from '../../data';
 
 const ExperienceSection = () => {
-  const [expandedIdx, setExpandedIdx] = useState(null);
+  const [expandedIdx, setExpandedIdx] = useState(0);
 
   const toggleExpand = (idx) => {
     setExpandedIdx(prev => prev === idx ? null : idx);

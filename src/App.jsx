@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import ThemeToggle from './components/ThemeToggle';
 import AnimatedBackground from './components/AnimatedBackground';
 import { aboutData, skillsData, experienceData, projectsData, achievementsData } from './data';
@@ -34,25 +34,9 @@ import GlimpsesSection from './components/sections/GlimpsesSection';
 
 function App() {
   const [activeTab, setActiveTab] = useState('hero');
-  const [terminalLogs, setTerminalLogs] = useState([
-    { time: new Date().toLocaleTimeString(), text: 'System initialized. Loading kernel...' },
-    { time: new Date().toLocaleTimeString(), text: 'Mounting /user/ayushraj/portfolio...' },
-    { time: new Date().toLocaleTimeString(), text: 'Authentication successful. Access granted.' }
-  ]);
-  const terminalEndRef = useRef(null);
 
-  const addLog = (text) => {
-    setTerminalLogs(prev => [...prev, { time: new Date().toLocaleTimeString(), text }]);
-  };
-
-  useEffect(() => {
-    terminalEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [terminalLogs]);
-
-  const handleTabChange = (tabId, label) => {
+  const handleTabChange = (tabId) => {
     setActiveTab(tabId);
-    addLog(`cd /var/www/portfolio/${label.toLowerCase()}`);
-    addLog(`Executing renderer for ${label}...`);
     
     // For mobile: smooth scroll to the section
     if (window.innerWidth <= 768) {
@@ -186,7 +170,7 @@ function App() {
             {tabs.map(tab => (
               <button
                 key={tab.id}
-                onClick={() => handleTabChange(tab.id, tab.label)}
+                onClick={() => handleTabChange(tab.id)}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -280,52 +264,9 @@ function App() {
           <Footer />
         </div>
 
-        {/* Integrated Terminal Panel */}
-        <div className="terminal-panel" style={{ 
-          height: '200px', 
-          background: 'var(--terminal-bg)', 
-          borderTop: '1px solid var(--mat-border)',
-          display: 'flex',
-          flexDirection: 'column',
-          fontFamily: 'monospace',
-          position: 'relative',
-          zIndex: 10
-        }}>
-          <div style={{ padding: '8px 16px', background: 'var(--terminal-bg)', borderBottom: '1px solid rgba(255,255,255,0.1)', display: 'flex', gap: '8px', alignItems: 'center', fontSize: '12px', color: 'var(--terminal-log)' }}>
-             <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#ef4444' }} />
-             <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#eab308' }} />
-             <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#22c55e' }} />
-             <span style={{ marginLeft: '12px' }}>system_logger.sh</span>
-          </div>
-          <div style={{ flex: 1, overflowY: 'auto', padding: '16px', color: 'var(--terminal-text)', fontSize: '13px', lineHeight: 1.6, textShadow: '0 0 5px rgba(74, 222, 128, 0.2)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            {terminalLogs.map((log, i) => (
-              <div key={i} style={{ display: 'flex', gap: '12px' }}>
-                <span style={{ color: 'var(--terminal-log)' }}>[{log.time}]</span>
-                <span style={{ color: log.text.includes('Error') ? '#ef4444' : log.text.includes('granted') || log.text.includes('successful') ? '#10b981' : 'var(--terminal-text)' }}>
-                  {log.text}
-                </span>
-              </div>
-            ))}
-            <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginTop: '4px' }}>
-              <span style={{ color: '#10b981' }}>➜</span>
-              <span style={{ color: '#3b82f6' }}>~</span>
-              <span className="cursor-blink" style={{ width: '8px', height: '15px', background: '#e4e4e7', display: 'inline-block' }}></span>
-            </div>
-            <div ref={terminalEndRef} />
-          </div>
-        </div>
-
       </main>
 
       <style>{`
-        @keyframes blink {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0; }
-        }
-        .cursor-blink {
-          animation: blink 1s step-end infinite;
-        }
-        
         /* Custom Scrollbar for IDE */
         ::-webkit-scrollbar {
           width: 10px;

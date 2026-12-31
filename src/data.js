@@ -1,15 +1,16 @@
-import React from 'react';
-
 export const aboutData = {
-  text1: "Software Engineer @ IBM, passionate about AI/ML and software development. With a CGPA above 9.6 in my college, I'm actively specializing in myself and innovating something new everyday.",
+  text1: "I'm a Software Engineer focused on building practical software products, AI-powered applications, and intelligent systems. A CSE graduate from School of Engineering, CUSAT with a 9.6+ CGPA, I've worked across full-stack development, machine learning, embedded systems, and robotics.",
+  text2: "From shipping VectorAI — an end-to-end WhatsApp AI study assistant — to leading an international Mars Rover competition team at the European Rover Challenge in Poland, I enjoy solving complex engineering problems and turning ideas into working systems.",
   beyondTech: "Outside of programming, I enjoy solving Rubik's Cube (3x3 and 2x2), reading books, playing cricket, and exploring new places."
 };
 
 export const skillsData = [
-  { category: "Programming Languages", icon: "fas fa-code", items: ["C", "C++", "Java", "Python", "Data Structures", "Algorithms", "Object Oriented Programming"] },
-  { category: "Frameworks & Libraries", icon: "fas fa-layer-group", items: ["Node.js", "Express.js & REST API", "Docker", "Embedded Systems"] },
-  { category: "Database & Cloud", icon: "fas fa-database", items: ["MongoDB", "SQL", "AWS", "Google Cloud", "Cloudinary", "CI/CD", "Nginx"] },
-  { category: "AI/ML & Robotics", icon: "fas fa-brain", items: ["Gemini API", "Supervised ML", "Pandas", "ROS2", "SLAM / NAV2", "RVIZ / Gazebo"] }
+  { category: "Programming", icon: "fas fa-code", items: ["C", "C++", "Java", "Python", "JavaScript", "Data Structures", "Algorithms", "OOP"] },
+  { category: "Backend & Frontend", icon: "fas fa-layer-group", items: ["React", "Node.js", "Express.js", "REST APIs"] },
+  { category: "Databases & Cloud", icon: "fas fa-database", items: ["PostgreSQL", "MongoDB", "SQL", "AWS", "Google Cloud", "Supabase", "Cloudinary"] },
+  { category: "AI/ML", icon: "fas fa-brain", items: ["Supervised ML", "Pandas", "Gemini API", "Groq AI", "Sarvam AI", "TensorFlow"] },
+  { category: "Robotics & Embedded", icon: "fas fa-robot", items: ["ROS2", "SLAM", "Nav2", "RVIZ / Gazebo", "STM32 / ESP32", "I2C / I2S / UART"] },
+  { category: "DevOps", icon: "fas fa-server", items: ["Docker", "CI/CD", "Nginx"] }
 ];
 
 export const experienceData = [
@@ -83,92 +84,265 @@ export const experienceData = [
 export const projectsData = [
   {
     title: "VectorAI",
-    desc: "A full-stack WhatsApp AI assistant that converts PDFs (including scanned/handwritten docs via OCR) into tailored short notes PDFs, supports voice-note transcription & translation, and includes a dynamic credit/payment system with Razorpay, web portal, and admin dashboard.",
+    featured: true,
+    problem: "Students struggle to turn lengthy academic PDFs and voice notes into concise, structured study material.",
+    solution: "End-to-end WhatsApp AI assistant that converts documents (including scanned/handwritten PDFs via OCR) and voice notes into tailored short-notes PDFs.",
+    engineering: "Built backend pipelines for PDF extraction, vision OCR, Groq/OpenRouter/Sarvam AI transcription & translation, Razorpay dynamic credit billing, Supabase storage, a React web portal, and an admin dashboard.",
     demo: "https://vectorai.fun",
     image: "/assets/images/vectorai_logo.png",
-    tags: ["Node.js", "Express.js", "React", "Meta WhatsApp API", "Groq AI", "Sarvam AI", "Supabase", "Razorpay"]
+    tags: ["Node.js", "Express.js", "React", "Meta WhatsApp API", "Groq AI", "OpenRouter AI", "Sarvam AI", "Supabase", "Razorpay"],
+    architecture: {
+      layers: [
+        {
+          label: "Clients",
+          nodes: [
+            { title: "WhatsApp User", subtitle: "PDFs & voice notes", accent: "#22c55e" },
+            { title: "Web Portal", subtitle: "React + Vite", accent: "#6366f1" },
+            { title: "Admin Dashboard", subtitle: "Payments & broadcasts", accent: "#6366f1" }
+          ]
+        },
+        {
+          label: "API Layer",
+          nodes: [
+            { title: "Meta WhatsApp API", subtitle: "Webhook & media", accent: "#3b82f6" },
+            { title: "Express 5 Server", subtitle: "REST + JWT + Rate Limit", accent: "#3b82f6" }
+          ]
+        },
+        {
+          label: "Processing",
+          nodes: [
+            { title: "PDF & Vision OCR", subtitle: "MarkItDown + pdfjs", accent: "#f59e0b" },
+            { title: "AI Engine", subtitle: "Groq, OpenRouter & Sarvam AI", accent: "#f59e0b" },
+            { title: "PDF Generator", subtitle: "md-to-pdf + Puppeteer", accent: "#f59e0b" }
+          ]
+        },
+        {
+          label: "Data & Billing",
+          nodes: [
+            { title: "Supabase", subtitle: "Postgres + Storage", accent: "#10b981" },
+            { title: "Upstash Redis", subtitle: "Queue & session state", accent: "#10b981" },
+            { title: "Razorpay", subtitle: "Dynamic credits", accent: "#10b981" }
+          ]
+        }
+      ]
+    }
   },
   {
     title: "Saarthi",
-    desc: "Built a full stack application offering free educational tools, including problem-solving resources, an NEP syllabus generator, AI chatbot, grading system, language translator and more.",
+    featured: true,
+    problem: "Teachers and students lack a single free platform for NEP-aligned study workflows and multilingual support.",
+    solution: "Full-stack AI educational platform with problem-solving tools, an NEP syllabus generator, AI chatbot, grading system, and language translator.",
+    engineering: "Architected the Node.js/Express REST backend, MongoDB Atlas persistence, and Gemini/Vertex AI prompt workflows for multi-tool generation.",
     demo: "https://saarthi-edu-ai.vercel.app/",
     repo: "https://github.com/ar1701/Saarthi",
     image: "/assets/images/Diksha_logo.jpeg",
-    tags: ["Bootstrap", "Gemini API", "Node.js", "Express.js", "MongoDB Atlas", "Vertex AI"]
+    tags: ["React", "Node.js", "Express.js", "MongoDB Atlas", "OpenRouter AI", "Tailwind CSS"],
+    architecture: {
+      layers: [
+        {
+          label: "Client",
+          nodes: [
+            { title: "React + Vite App", subtitle: "Tailwind + KaTeX + i18n", accent: "#6366f1" },
+            { title: "Study Workspace", subtitle: "SSE stream & flashcards", accent: "#6366f1" }
+          ]
+        },
+        {
+          label: "Serverless",
+          nodes: [
+            { title: "Vercel API Route", subtitle: "api/index.js → Express", accent: "#3b82f6" },
+            { title: "Auth & Security", subtitle: "JWT HttpOnly + Helmet", accent: "#3b82f6" }
+          ]
+        },
+        {
+          label: "AI & Tools",
+          nodes: [
+            { title: "In-Memory Parser", subtitle: "Multer + pdf-parse", accent: "#f59e0b" },
+            { title: "OpenRouter LLM", subtitle: "Text, SSE & Vision", accent: "#f59e0b" },
+            { title: "Gamification", subtitle: "XP, streaks & SM-2", accent: "#f59e0b" }
+          ]
+        },
+        {
+          label: "Database",
+          nodes: [
+            { title: "MongoDB Atlas", subtitle: "Users, chats & decks", accent: "#10b981" }
+          ]
+        }
+      ]
+    }
   },
   {
     title: "WasteBuddy",
-    desc: "WasteBuddy is an AI-powered platform that transforms domestic waste into resources through smart recycling, AI recognition, and a waste marketplace. It optimizes collection and rewards users for responsible disposal.",
+    featured: true,
+    problem: "Domestic waste segregation and responsible recycling lack accessible incentives and real-time matching.",
+    solution: "AI-powered waste management platform combining image-based waste recognition, smart recycling guidance, and a peer waste marketplace.",
+    engineering: "Integrated Gemini Vision classification with a Node.js/Express API, MongoDB Atlas, Socket.io real-time updates, and Cloudinary media storage.",
     demo: "https://wastebuddy.vercel.app/",
     repo: "https://github.com/ar1701/WasteBuddy",
     image: "/assets/images/WasteBuddy_Logo.jpeg",
-    tags: ["Python", "Gemini Vision Model", "Node.js & Express.js", "MongoDB Atlas", "Socket.io", "Cloudinary"]
+    tags: ["React", "Node.js", "Express.js", "Socket.io", "OpenRouter AI", "MongoDB Atlas", "Cloudinary"],
+    architecture: {
+      layers: [
+        {
+          label: "Client",
+          nodes: [
+            { title: "React + Vite PWA", subtitle: "Tailwind + i18n + offline", accent: "#6366f1" },
+            { title: "Recycling Map", subtitle: "Leaflet + OpenStreetMap", accent: "#6366f1" }
+          ]
+        },
+        {
+          label: "Backend",
+          nodes: [
+            { title: "Express REST API", subtitle: "JWT + RBAC + Zod", accent: "#3b82f6" },
+            { title: "Socket.IO Server", subtitle: "Real-time updates", accent: "#3b82f6" }
+          ]
+        },
+        {
+          label: "AI & Media",
+          nodes: [
+            { title: "OpenRouter Vision", subtitle: "Scan → auto-list", accent: "#f59e0b" },
+            { title: "Eco Chatbot", subtitle: "Recycling guidance", accent: "#f59e0b" },
+            { title: "Cloudinary", subtitle: "Image uploads", accent: "#f59e0b" }
+          ]
+        },
+        {
+          label: "Database",
+          nodes: [
+            { title: "MongoDB Atlas", subtitle: "Listings, pickups & XP", accent: "#10b981" }
+          ]
+        }
+      ]
+    }
   },
   {
     title: "Preventive AI",
-    desc: "An AI platform combining medical imaging, genomic data, and EHRs for early cancer detection and personalized treatment insights.",
+    featured: true,
+    problem: "Early cancer risk screening requires synthesizing fragmented signals across imaging, genomics, and clinical records.",
+    solution: "Prototype AI platform combining medical imaging, genomic data, and EHR inputs to surface early risk indicators and personalized insights.",
+    engineering: "Built supervised ML and TensorFlow pipelines behind a Node.js/Express and MongoDB Atlas web interface (research prototype, not clinically validated).",
     demo: "https://genai-ai-cancer-detection.onrender.com/",
     repo: "https://github.com/ar1701/Preventive-AI",
     image: "/assets/images/preventive ai.png",
-    tags: ["Python", "Supervised ML", "Node.js", "Express.js", "MongoDB Atlas", "TensorFlow"]
-  },
-  {
-    title: "Food - Match",
-    desc: "Food-Match is a full-stack project enabling users to log in, add, search, review, and modify recipes, integrating Food API with Axios and supporting CRUD operations.",
-    demo: "https://food-match-ugwh.onrender.com/listings",
-    repo: "https://github.com/ar1701/Food-Match",
-    image: "/assets/images/foodmatch.png",
-    tags: ["Bootstrap", "Ninja API", "Node.js", "Express.js", "MongoDB Atlas"]
+    tags: ["Python", "ViT / ML", "Node.js", "Express.js", "Groq OCR", "MongoDB Atlas", "Cloudinary"],
+    architecture: {
+      layers: [
+        {
+          label: "Client",
+          nodes: [
+            { title: "EJS Web Portal", subtitle: "Images, PDFs & reports", accent: "#6366f1" }
+          ]
+        },
+        {
+          label: "Server",
+          nodes: [
+            { title: "Express App", subtitle: "Passport auth + Multer", accent: "#3b82f6" },
+            { title: "Cloudinary", subtitle: "Report & image storage", accent: "#3b82f6" }
+          ]
+        },
+        {
+          label: "Extraction & AI",
+          nodes: [
+            { title: "Pdf.co API", subtitle: "PDF → image pages", accent: "#f59e0b" },
+            { title: "Groq OCR", subtitle: "Scanned report text", accent: "#f59e0b" },
+            { title: "Python ML / ViT", subtitle: "Histology inference API", accent: "#f59e0b" }
+          ]
+        },
+        {
+          label: "Output",
+          nodes: [
+            { title: "MongoDB Atlas", subtitle: "Uploads & risk results", accent: "#10b981" }
+          ]
+        }
+      ]
+    }
   },
   {
     title: "Mobile Robot Simulation",
-    desc: "Simulation demonstrating path planning, obstacle avoidance, and SLAM in a virtual environment.",
+    featured: true,
+    problem: "Testing autonomous rover navigation directly on hardware is slow and risks damage during iteration.",
+    solution: "Virtual autonomous navigation stack demonstrating path planning, obstacle avoidance, and SLAM mapping prior to hardware deployment.",
+    engineering: "Configured ROS2, Gazebo, Nav2, and SLAM alongside URDF modeling workflows developed during Horizon Mars Rover Team engineering.",
     image: "/assets/images/demo.gif",
-    tags: ["ROS2", "Gazebo", "Nav2", "SLAM"]
+    tags: ["ROS2", "Gazebo", "Nav2", "SLAM"],
+    architecture: {
+      layers: [
+        {
+          label: "Model",
+          nodes: [
+            { title: "URDF / XML Model", subtitle: "Geometry & kinematics", accent: "#6366f1" },
+            { title: "Gazebo Sim", subtitle: "LiDAR, Camera & IMU", accent: "#6366f1" }
+          ]
+        },
+        {
+          label: "Middleware",
+          nodes: [
+            { title: "ROS2 Nodes", subtitle: "Topics, TF & control", accent: "#3b82f6" }
+          ]
+        },
+        {
+          label: "Autonomy",
+          nodes: [
+            { title: "SLAM", subtitle: "Mapping & localization", accent: "#f59e0b" },
+            { title: "Nav2 Stack", subtitle: "Path planning & avoidance", accent: "#f59e0b" }
+          ]
+        },
+        {
+          label: "Actuation",
+          nodes: [
+            { title: "RViz Visualization", subtitle: "Telemetry & paths", accent: "#10b981" },
+            { title: "Hardware Bridge", subtitle: "Arduino Due / Servos", accent: "#10b981" }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    title: "Food - Match",
+    featured: false,
+    desc: "Full-stack recipe app enabling users to log in, add, search, review, and modify recipes using the Ninja Food API with full CRUD support.",
+    demo: "https://food-match-ugwh.onrender.com/listings",
+    repo: "https://github.com/ar1701/Food-Match",
+    image: "/assets/images/foodmatch.png",
+    tags: ["Node.js", "Express.js", "MongoDB Atlas", "Bootstrap", "Ninja API"]
   },
   {
     title: "Placement Management System",
-    desc: "It is the go-to platform for CUSAT students, providing updates on company visits, placement shortlists, and personalized assignments. Stay prepared with tailored timelines and requirements!",
+    featured: false,
+    desc: "Portal for CUSAT students providing company visit updates, placement shortlists, and tailored preparation timelines.",
     demo: "https://placement-management-system-1-rdwj.onrender.com/",
     repo: "https://github.com/ar1701/Placement-Management-System",
     image: "/assets/images/pms.png",
-    tags: ["Gemini API", "HTML", "Bootstrap", "Node.js", "MongoDB Atlas", "Cloudinary"]
+    tags: ["Node.js", "MongoDB Atlas", "Gemini API", "Cloudinary", "Bootstrap"]
   }
 ];
 
 export const achievementsData = [
   {
-    title: "Participated in 12 Hackathons",
+    title: "Competition & Recognition",
     icon: "fa-trophy",
     color: "#f59e0b",
     details: [
-      "2 x Hackathon Winner",
-      "1 x Runner Up",
-      "2 x 3rd Position",
-      "1 x Jury Choice Award Winner at Accenture (AIC)"
+      "<strong>European Rover Challenge 2024</strong> — Represented India in Poland with Team Horizon (<strong>World Rank 18th</strong>)",
+      "<strong>Accenture Innovation Challenge</strong> — Jury Choice Award Winner",
+      "<strong>12 Hackathons</strong> — 2x Winner, 1x Runner Up, 2x 3rd Position (5 podium finishes)"
     ]
   },
   {
-    title: "Represented India",
-    icon: "🇮🇳",
+    title: "Leadership",
+    icon: "fa-users",
     color: "#3b82f6",
     details: [
-      "Represented INDIA at European Rover Challenge, 2024, Poland - Robotics Competition.",
-      "Team name: Horizon (World Rank 18th)"
+      "<strong>TEAM LEAD</strong>, Horizon Mars Rover Team (CUSAT) — Oversaw and coordinated all subsystems for building a Mars Rover",
+      "<strong>SIG AI LEAD</strong>, IEEE Execom'24 — Organized campus AI events and led hands-on sessions for junior students"
     ]
   },
   {
-    title: "My College Highlights",
+    title: "Academic & Milestones",
     icon: "fa-graduation-cap",
     color: "#10b981",
     details: [
-      "School of Engineering, CUSAT - CSE (2022-2026)",
-      "Maintained an 9.6 CGPA",
-      "Completed 5+ Internships across multiple domains",
-      "Built and deployed 7 Major Projects",
-      "Solved 250+ DSA Problems",
-      "<strong>TEAM LEAD</strong>, Horizon Mars Rover Team: Oversaw and coordinated all aspects of developing a Mars Rover.",
-      "<strong>SIG AI LEAD</strong>, IEEE Execom'24: Organized AI-related tech events on campus and conducted sessions for junior students."
+      "School of Engineering, CUSAT — B.Tech CSE (2022–2026), <strong>9.6+ CGPA</strong>",
+      "Completed <strong>5 Internships</strong> across data platforms, full-stack, AI/ML, embedded systems, and robotics",
+      "Built and deployed <strong>7 Projects</strong> and solved <strong>250+ DSA Problems</strong>"
     ]
   }
 ];

@@ -5,8 +5,11 @@ const DashboardSection = () => {
   return (
     <div className="fade-in" style={{ height: '100%', display: 'flex', flexDirection: 'column', padding: '48px', gap: '32px' }}>
       <div className="hero-text" style={{ fontSize: 'clamp(2rem, 5vw, 4rem)', position: 'relative' }}>
-        <span style={{ display: 'block', color: 'var(--text-secondary)' }}>System Status:</span>
-        <span className="text-gradient" style={{ display: 'block' }}>Operational.</span>
+        <span style={{ display: 'block', color: 'var(--text-secondary)' }}>Ayush Raj.</span>
+        <span className="text-gradient" style={{ display: 'block' }}>Software Engineer.</span>
+        <p style={{ fontSize: 'clamp(0.95rem, 1.4vw, 1.1rem)', color: 'var(--text-secondary)', fontWeight: 400, lineHeight: 1.6, maxWidth: '680px', marginTop: '16px', marginBottom: 0 }}>
+          Focused on building practical software products, AI-powered applications, and intelligent systems — from shipping VectorAI to leading an international Mars Rover team.
+        </p>
         <div className="system-stats" style={{ position: 'absolute', top: '-20px', right: '0', fontSize: '14px', color: 'var(--accent-primary)', fontFamily: 'monospace', opacity: 0.7 }}>
           [CPU: 18%] [MEM: 2.1GB]<br/>
           UPTIME: 99.99%<br/>
@@ -22,8 +25,8 @@ const DashboardSection = () => {
         </div>
         <div className="bento-item" style={{ alignItems: 'center', textAlign: 'center', gap: '8px', background: 'rgba(16, 185, 129, 0.05)' }}>
           <Code2 size={32} color="#10b981" />
-          <h3 style={{ fontSize: '24px', margin: 0 }}>6+</h3>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', margin: 0 }}>Major Projects</p>
+          <h3 style={{ fontSize: '24px', margin: 0 }}>7</h3>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', margin: 0 }}>Projects Shipped</p>
         </div>
         <div className="bento-item" style={{ alignItems: 'center', textAlign: 'center', gap: '8px', background: 'rgba(245, 158, 11, 0.05)' }}>
           <Award size={32} color="#f59e0b" />
@@ -39,7 +42,7 @@ const DashboardSection = () => {
           </div>
           <div>
             <h3 style={{ fontSize: '20px', margin: '0 0 4px 0' }}>Ayush Raj</h3>
-            <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: '14px' }}>AI-ML & Backend Engineer</p>
+            <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: '14px' }}>Software Engineer @ IBM · AI/ML &amp; Full-Stack</p>
           </div>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '12px' }}>
