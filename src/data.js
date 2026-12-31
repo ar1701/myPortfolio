@@ -165,7 +165,7 @@ export const achievementsData = [
       "School of Engineering, CUSAT - CSE (2022-2026)",
       "Maintained an 9.6 CGPA",
       "Completed 5+ Internships across multiple domains",
-      "Built and deployed 6 Major Projects",
+      "Built and deployed 7 Major Projects",
       "Solved 250+ DSA Problems",
       "<strong>TEAM LEAD</strong>, Horizon Mars Rover Team: Oversaw and coordinated all aspects of developing a Mars Rover.",
       "<strong>SIG AI LEAD</strong>, IEEE Execom'24: Organized AI-related tech events on campus and conducted sessions for junior students."

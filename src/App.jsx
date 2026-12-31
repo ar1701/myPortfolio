@@ -77,7 +77,7 @@ function App() {
       marginTop: '24px'
     }}>
       <div style={{ display: 'flex', gap: '24px', fontSize: '20px', color: 'var(--text-primary)' }}>
-        <a href="https://github.com/Ayushraj1701" target="_blank" rel="noreferrer" style={{ color: 'inherit', transition: 'color 0.2s' }} onMouseOver={e => e.currentTarget.style.color = 'var(--accent-primary)'} onMouseOut={e => e.currentTarget.style.color = 'inherit'}>
+        <a href="https://github.com/ar1701" target="_blank" rel="noreferrer" style={{ color: 'inherit', transition: 'color 0.2s' }} onMouseOver={e => e.currentTarget.style.color = 'var(--accent-primary)'} onMouseOut={e => e.currentTarget.style.color = 'inherit'}>
           <i className="fab fa-github"></i>
         </a>
         <a href="https://www.linkedin.com/in/ayush-raj-b5145b252/" target="_blank" rel="noreferrer" style={{ color: 'inherit', transition: 'color 0.2s' }} onMouseOver={e => e.currentTarget.style.color = 'var(--accent-primary)'} onMouseOut={e => e.currentTarget.style.color = 'inherit'}>
