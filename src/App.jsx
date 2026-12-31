@@ -137,7 +137,7 @@ function App() {
       <div className="bg-glow" />
       
       {/* Mobile Sticky Navbar */}
-      <div className="mobile-sticky-navbar" style={{ 
+      <header className="mobile-sticky-navbar" style={{ 
         position: 'sticky', 
         top: 0, 
         zIndex: 1000, 
@@ -159,10 +159,10 @@ function App() {
            </a>
            <ThemeToggle />
         </div>
-      </div>
+      </header>
 
       {/* Sidebar (Explorer) */}
-      <div className="sidebar-explorer" style={{ 
+      <aside className="sidebar-explorer" style={{ 
         width: '260px', 
         background: 'var(--bg-secondary)', 
         borderRight: '1px solid var(--mat-border)',
@@ -178,7 +178,7 @@ function App() {
           <ThemeToggle />
         </div>
         
-        <div style={{ padding: '16px 12px', flex: 1, overflowY: 'auto' }}>
+        <nav aria-label="Portfolio sections" style={{ padding: '16px 12px', flex: 1, overflowY: 'auto' }}>
           <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '12px', paddingLeft: '12px' }}>
             Explorer
           </div>
@@ -211,7 +211,7 @@ function App() {
               </button>
             ))}
           </div>
-        </div>
+        </nav>
 
         <div style={{ padding: '16px', borderTop: '1px solid var(--mat-border)' }}>
           <a href="/assets/docs/Ayush_Raj_Resume.pdf" target="_blank" rel="noreferrer" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', gap: '8px' }}>
@@ -223,10 +223,10 @@ function App() {
           <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10b981' }}></div>
           System Online
         </div>
-      </div>
+      </aside>
 
       {/* Main Content Area */}
-      <div className="main-content-area" style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      <main className="main-content-area" style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
         
         {/* Topbar (Tabs) */}
         <div className="desktop-topbar" style={{ 
@@ -315,7 +315,7 @@ function App() {
           </div>
         </div>
 
-      </div>
+      </main>
 
       <style>{`
         @keyframes blink {
