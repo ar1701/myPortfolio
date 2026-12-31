@@ -68,7 +68,7 @@ export const glimpsesData = [
 
 export const aboutData = {
   text1: "I'm a Software Engineer focused on building practical software products, AI-powered applications, and intelligent systems. A CSE graduate from School of Engineering, CUSAT with a 9.6+ CGPA, I've worked across full-stack development, machine learning, embedded systems, and robotics.",
-  text2: "From shipping VectorAI — an end-to-end WhatsApp AI study assistant — to leading an international Mars Rover competition team at the European Rover Challenge in Poland, I enjoy solving complex engineering problems and turning ideas into working systems.",
+  text2: "From shipping VectorAI — an end-to-end WhatsApp AI assistant for documents, translation, summarization, and voice notes — to leading an international Mars Rover competition team at the European Rover Challenge in Poland, I enjoy solving complex engineering problems and turning ideas into working systems.",
   beyondTech: "Outside of programming, I enjoy solving Rubik's Cube (3x3 and 2x2), reading books, playing cricket, and exploring new places."
 };
 
@@ -153,43 +153,43 @@ export const projectsData = [
   {
     title: "VectorAI",
     featured: true,
-    problem: "Students struggle to turn lengthy academic PDFs and voice notes into concise, structured study material.",
-    solution: "End-to-end WhatsApp AI assistant that converts documents (including scanned/handwritten PDFs via OCR) and voice notes into tailored short-notes PDFs.",
-    engineering: "Built backend pipelines for PDF extraction, vision OCR, Groq/OpenRouter/Sarvam AI transcription & translation, Razorpay dynamic credit billing, Supabase storage, a React web portal, and an admin dashboard.",
+    problem: "People working across dense PDFs, scanned/handwritten docs, voice notes, and multiple languages have to juggle separate apps just to summarize, translate, transcribe, or condense information.",
+    solution: "Zero-install WhatsApp AI assistant for professionals, researchers, multilingual users, and students — offering customizable short-notes PDFs, smart summarization (with PDF export), universal text/voice/PDF translation, audio transcription, and vision OCR in one chat.",
+    engineering: "Engineered a multi-handler Node.js/Express 5 pipeline with Meta WhatsApp interactive menus, MarkItDown + vision OCR fallback chains, Groq/OpenRouter/Sarvam AI inference, Puppeteer PDF rendering, Upstash Redis session queues, dynamic credit billing (OCR/page/audio/text) via Razorpay, Supabase storage, a React portal, and an admin console for payments, broadcasts & support.",
     demo: "https://vectorai.fun",
     image: "/assets/images/vectorai_logo.png",
-    tags: ["Node.js", "Express.js", "React", "Meta WhatsApp API", "Groq AI", "OpenRouter AI", "Sarvam AI", "Supabase", "Razorpay"],
+    tags: ["Node.js", "Express.js", "React", "Meta WhatsApp API", "Groq AI", "OpenRouter AI", "Sarvam AI", "Supabase", "Upstash Redis", "Razorpay"],
     architecture: {
       layers: [
         {
           label: "Clients",
           nodes: [
-            { title: "WhatsApp User", subtitle: "PDFs & voice notes", accent: "#22c55e" },
-            { title: "Web Portal", subtitle: "React + Vite", accent: "#6366f1" },
-            { title: "Admin Dashboard", subtitle: "Payments & broadcasts", accent: "#6366f1" }
+            { title: "WhatsApp Bot", subtitle: "PDFs, text & voice notes", accent: "#22c55e" },
+            { title: "Web Portal", subtitle: "React + Vite + Sim", accent: "#6366f1" },
+            { title: "Admin Console", subtitle: "Payments, issues & broadcasts", accent: "#6366f1" }
           ]
         },
         {
-          label: "API Layer",
+          label: "API & Handlers",
           nodes: [
-            { title: "Meta WhatsApp API", subtitle: "Webhook & media", accent: "#3b82f6" },
-            { title: "Express 5 Server", subtitle: "REST + JWT + Rate Limit", accent: "#3b82f6" }
+            { title: "Meta WhatsApp API", subtitle: "Interactive menus & media", accent: "#3b82f6" },
+            { title: "Express 5 Server", subtitle: "PDF, Summary, Audio & Translate", accent: "#3b82f6" }
           ]
         },
         {
-          label: "Processing",
+          label: "AI Pipelines",
           nodes: [
-            { title: "PDF & Vision OCR", subtitle: "MarkItDown + pdfjs", accent: "#f59e0b" },
-            { title: "AI Engine", subtitle: "Groq, OpenRouter & Sarvam AI", accent: "#f59e0b" },
-            { title: "PDF Generator", subtitle: "md-to-pdf + Puppeteer", accent: "#f59e0b" }
+            { title: "MarkItDown + OCR", subtitle: "Scanned & handwritten PDFs", accent: "#f59e0b" },
+            { title: "LLM & Voice Matrix", subtitle: "Groq, OpenRouter & Sarvam AI", accent: "#f59e0b" },
+            { title: "PDF Renderer", subtitle: "md-to-pdf + Puppeteer", accent: "#f59e0b" }
           ]
         },
         {
           label: "Data & Billing",
           nodes: [
-            { title: "Supabase", subtitle: "Postgres + Storage", accent: "#10b981" },
-            { title: "Upstash Redis", subtitle: "Queue & session state", accent: "#10b981" },
-            { title: "Razorpay", subtitle: "Dynamic credits", accent: "#10b981" }
+            { title: "Supabase", subtitle: "Postgres + 4 Storage buckets", accent: "#10b981" },
+            { title: "Upstash Redis", subtitle: "Async queue & session state", accent: "#10b981" },
+            { title: "Razorpay", subtitle: "Dynamic OCR/page/audio credits", accent: "#10b981" }
           ]
         }
       ]

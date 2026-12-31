@@ -2068,16 +2068,21 @@ img {
 .marquee-track {
   display: flex;
   width: max-content;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
   animation: ribbonScroll 36s linear infinite;
 }
 
-.marquee-ribbon:hover .marquee-track {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .marquee-ribbon:hover .marquee-track {
+    animation-play-state: paused;
+  }
 }
 
 .marquee-group {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 28px;
   padding-right: 28px;
 }
@@ -2102,8 +2107,14 @@ img {
 }
 
 @keyframes ribbonScroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (max-width: 768px) {
+  .marquee-track {
+    animation-duration: 24s;
+  }
 }
 
 /* ==========================================================================
